@@ -1,0 +1,133 @@
+"metric","v","indoor","n","y_jit"
+"Strokes hit — John (count)",826,TRUE,22,0.348437
+"Strokes hit — John (count)",714,FALSE,21,0.367143
+"Strokes hit — John (count)",610,TRUE,20,-0.179643
+"Strokes hit — John (count)",651,TRUE,19,0.277576
+"Strokes hit — John (count)",677,FALSE,18,0.119066
+"Strokes hit — John (count)",677,TRUE,17,0.0160406
+"Strokes hit — John (count)",676,FALSE,16,0.198734
+"Strokes hit — John (count)",688,TRUE,15,-0.30688
+"Strokes hit — John (count)",674,FALSE,14,0.131874
+"Strokes hit — John (count)",726,FALSE,13,0.172254
+"Strokes hit — John (count)",710,FALSE,12,-0.0354969
+"Strokes hit — John (count)",674,FALSE,11,0.184054
+"Strokes hit — John (count)",699,TRUE,10,0.365125
+"Strokes hit — John (count)",812,TRUE,9,-0.20544
+"Strokes hit — John (count)",721,TRUE,8,-0.031674
+"Strokes hit — John (count)",725,TRUE,7,0.369612
+"Strokes hit — John (count)",702,TRUE,6,0.40171
+"Strokes hit — John (count)",713,TRUE,5,-0.321311
+"Strokes hit — John (count)",716,TRUE,4,-0.0210025
+"Strokes hit — John (count)",766,TRUE,3,0.0506795
+"Strokes hit — John (count)",788,TRUE,2,0.339386
+"Strokes hit — John (count)",780,TRUE,1,-0.303483
+"Forehand accuracy — John, cross-court (%)",86,TRUE,22,0.410669
+"Forehand accuracy — John, cross-court (%)",88.8,FALSE,21,0.375201
+"Forehand accuracy — John, cross-court (%)",86.4,TRUE,20,-0.350752
+"Forehand accuracy — John, cross-court (%)",87.4,TRUE,19,0.0119379
+"Forehand accuracy — John, cross-court (%)",88.4,FALSE,18,-0.0922291
+"Forehand accuracy — John, cross-court (%)",84.1,TRUE,17,0.34082
+"Forehand accuracy — John, cross-court (%)",86.6,FALSE,16,-0.0445455
+"Forehand accuracy — John, cross-court (%)",81,TRUE,15,0.282244
+"Forehand accuracy — John, cross-court (%)",87.7,FALSE,14,0.19958
+"Forehand accuracy — John, cross-court (%)",82.1,FALSE,13,0.261286
+"Forehand accuracy — John, cross-court (%)",85.8,FALSE,12,-0.093989
+"Forehand accuracy — John, cross-court (%)",89,FALSE,11,0.155543
+"Forehand accuracy — John, cross-court (%)",91.4,TRUE,10,-0.416683
+"Forehand accuracy — John, cross-court (%)",85.6,TRUE,9,0.27965
+"Forehand accuracy — John, cross-court (%)",88.7,TRUE,8,-0.413839
+"Forehand accuracy — John, cross-court (%)",89.2,TRUE,7,-0.245566
+"Forehand accuracy — John, cross-court (%)",87.5,TRUE,6,0.341545
+"Forehand accuracy — John, cross-court (%)",86.5,TRUE,5,0.0938941
+"Forehand accuracy — John, cross-court (%)",93.3,TRUE,4,-0.10117
+"Forehand accuracy — John, cross-court (%)",91.7,TRUE,3,-0.0539519
+"Forehand accuracy — John, cross-court (%)",89.7,TRUE,2,-0.388558
+"Forehand accuracy — John, cross-court (%)",95.7,TRUE,1,0.397774
+"Backhand accuracy — John, cross-court (%)",84.5,TRUE,22,-0.057329
+"Backhand accuracy — John, cross-court (%)",84,FALSE,21,0.384364
+"Backhand accuracy — John, cross-court (%)",100,TRUE,20,0.325714
+"Backhand accuracy — John, cross-court (%)",83.7,TRUE,19,0.117582
+"Backhand accuracy — John, cross-court (%)",87.8,FALSE,18,0.395612
+"Backhand accuracy — John, cross-court (%)",88,TRUE,17,0.0998241
+"Backhand accuracy — John, cross-court (%)",78,FALSE,16,-0.139921
+"Backhand accuracy — John, cross-court (%)",82,TRUE,15,-0.128731
+"Backhand accuracy — John, cross-court (%)",78.9,FALSE,14,-0.0852723
+"Backhand accuracy — John, cross-court (%)",85.6,FALSE,13,0.239142
+"Backhand accuracy — John, cross-court (%)",79.1,FALSE,12,-0.387293
+"Backhand accuracy — John, cross-court (%)",84.7,FALSE,11,0.208988
+"Backhand accuracy — John, cross-court (%)",82.5,TRUE,10,0.148913
+"Backhand accuracy — John, cross-court (%)",86,TRUE,9,-0.276138
+"Backhand accuracy — John, cross-court (%)",88.3,TRUE,8,-0.200686
+"Backhand accuracy — John, cross-court (%)",88.3,TRUE,7,0.0121069
+"Backhand accuracy — John, cross-court (%)",84.8,TRUE,6,0.14751
+"Backhand accuracy — John, cross-court (%)",82.3,TRUE,5,0.405566
+"Backhand accuracy — John, cross-court (%)",91.9,TRUE,4,0.218017
+"Backhand accuracy — John, cross-court (%)",92.8,TRUE,3,0.0558503
+"Backhand accuracy — John, cross-court (%)",90.2,TRUE,2,0.293739
+"Backhand accuracy — John, cross-court (%)",84.6,TRUE,1,-0.260842
+"Distance run — John (km)",1.70196,TRUE,22,-0.192119
+"Distance run — John (km)",0.99479,FALSE,21,0.275653
+"Distance run — John (km)",1.36501,TRUE,20,0.162292
+"Distance run — John (km)",0.978259,TRUE,19,-0.217942
+"Distance run — John (km)",1.09112,FALSE,18,-0.383889
+"Distance run — John (km)",1.23982,TRUE,17,-0.301998
+"Distance run — John (km)",1.2138,FALSE,16,-0.238236
+"Distance run — John (km)",1.22238,TRUE,15,-0.0173052
+"Distance run — John (km)",1.32769,FALSE,14,-0.254175
+"Distance run — John (km)",1.40162,FALSE,13,0.184259
+"Distance run — John (km)",1.40292,FALSE,12,-0.413377
+"Distance run — John (km)",1.11426,FALSE,11,-0.104588
+"Distance run — John (km)",1.21111,TRUE,10,0.0121025
+"Distance run — John (km)",1.48524,TRUE,9,-0.418681
+"Distance run — John (km)",1.16045,TRUE,8,0.0685474
+"Distance run — John (km)",1.20748,TRUE,7,-0.28736
+"Distance run — John (km)",1.13005,TRUE,6,-0.118416
+"Distance run — John (km)",1.13967,TRUE,5,0.122331
+"Distance run — John (km)",1.30568,TRUE,4,0.231692
+"Distance run — John (km)",1.2892,TRUE,3,0.0534633
+"Distance run — John (km)",1.44571,TRUE,2,-0.223689
+"Distance run — John (km)",1.41557,TRUE,1,-0.344416
+"Forehand speed (km/h)",76.7657,TRUE,22,-0.348086
+"Forehand speed (km/h)",78.2141,FALSE,21,-0.163617
+"Forehand speed (km/h)",81.9156,TRUE,20,0.140638
+"Forehand speed (km/h)",83.525,TRUE,19,-0.419799
+"Forehand speed (km/h)",79.9844,FALSE,18,-0.244801
+"Forehand speed (km/h)",78.6165,TRUE,17,0.363749
+"Forehand speed (km/h)",70.8111,FALSE,16,0.357542
+"Forehand speed (km/h)",80.0649,TRUE,15,0.196639
+"Forehand speed (km/h)",65.1784,FALSE,14,-0.14022
+"Forehand speed (km/h)",59.7067,FALSE,13,0.0126532
+"Forehand speed (km/h)",60.5113,FALSE,12,0.204939
+"Forehand speed (km/h)",80.7891,FALSE,11,0.100094
+"Forehand speed (km/h)",79.5016,TRUE,10,0.106046
+"Forehand speed (km/h)",80.6281,TRUE,9,-0.237588
+"Forehand speed (km/h)",80.95,TRUE,8,-0.238083
+"Forehand speed (km/h)",76.2829,TRUE,7,-0.0932862
+"Forehand speed (km/h)",79.6625,TRUE,6,0.371663
+"Forehand speed (km/h)",80.7891,TRUE,5,0.388591
+"Forehand speed (km/h)",77.5704,TRUE,4,0.201478
+"Forehand speed (km/h)",76.5243,TRUE,3,0.195927
+"Forehand speed (km/h)",78.2141,TRUE,2,0.0300395
+"Forehand speed (km/h)",79.5821,TRUE,1,-0.418091
+"Backhand speed (km/h)",74.6736,TRUE,22,0.0915075
+"Backhand speed (km/h)",73.2252,FALSE,21,0.282913
+"Backhand speed (km/h)",62.7644,TRUE,20,0.211279
+"Backhand speed (km/h)",74.3517,TRUE,19,-0.0397055
+"Backhand speed (km/h)",71.4549,FALSE,18,0.0300636
+"Backhand speed (km/h)",75.1564,TRUE,17,0.0313964
+"Backhand speed (km/h)",64.7761,FALSE,16,-0.41884
+"Backhand speed (km/h)",74.2712,TRUE,15,-0.121241
+"Backhand speed (km/h)",57.2926,FALSE,14,0.0941918
+"Backhand speed (km/h)",65.6612,FALSE,13,0.276311
+"Backhand speed (km/h)",56.1661,FALSE,12,-0.120354
+"Backhand speed (km/h)",74.5126,FALSE,11,-0.0750665
+"Backhand speed (km/h)",69.8455,TRUE,10,0.0617198
+"Backhand speed (km/h)",74.6736,TRUE,9,0.0753298
+"Backhand speed (km/h)",73.0642,TRUE,8,0.184512
+"Backhand speed (km/h)",68.2362,TRUE,7,-0.0882226
+"Backhand speed (km/h)",73.2252,TRUE,6,0.352131
+"Backhand speed (km/h)",74.1908,TRUE,5,0.388559
+"Backhand speed (km/h)",70.0065,TRUE,4,-0.22384
+"Backhand speed (km/h)",73.8689,TRUE,3,0.188578
+"Backhand speed (km/h)",71.9377,TRUE,2,0.339053
+"Backhand speed (km/h)",76.2829,TRUE,1,0.0869182

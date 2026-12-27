@@ -1,0 +1,6 @@
+"regime","n_rallies","john_observed","john_missed","coach_missed","john_adjusted","missed_share"
+"backhand_cross_court",675,3473,11,83,3484,0.00315729
+"forehand_cross_court",579,3911,11,49,3922,0.00280469
+"mini_tennis",97,1768,56,68,1824,0.0307018
+"net_volley",1413,5759,205,405,5964,0.0343729
+"all drills",2764,14911,283,605,15194,0.0186258

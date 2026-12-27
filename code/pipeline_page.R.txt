@@ -1,0 +1,924 @@
+# Body of scripts/splice_charts.R (#205, Stage 1), as two functions that
+# take `paths`: splice_page() fills the committed template (artifact/tennis_trends.src.html)
+# and writes the built page (artifact/tennis_trends.html); run_page_gates() is the five
+# checks the script ran on the page it had just written. The template is no longer
+# written back to: the build reads one file and writes another.
+#
+# Whole-file string operations only (readChar/writeChar, never readLines/writeLines
+# or sed with line addressing): the page has multi-KB single-line blobs, and a
+# line-oriented edit can silently split or corrupt one. The body is NOT re-indented
+# (it holds multi-line string and regular-expression text).
+
+# Document order of the <div class="chart-img"> blocks in the template --
+# must match make_artifact_charts.R's save_both() call order/names.
+CHART_NAMES <- c(
+  "effort_gap", "effort_gap_vs1", "effort_gap_vs2", "effort_gap_vs4",
+  "overview_metrics_trend",
+  "bump_metrics",
+  "trend_acc", "trend_dist", "trend_wing_shots", "trend_wing_speed",
+  "segment_fh_share", "netvolley_composition", "trend_exercise_speed",   # session_weather: withheld from the public page (R/page_privacy.R)
+  "trend_exercise_shots", "trend_exercise_accuracy", "trend_exercise_rate", "rally_occurrence_dumbbell",
+  "rally_trend", "rally_dist_panel", "shot_quartile_trend",
+  "shot_per_rally_by_session",
+  "biv_shots", "biv_speed", "biv_exercise", "biv_exercise_shots_acc", "biv_exercise_duration_speed",
+  "biv_fatigue_duration",
+  "biv_rally", "biv_rally_pace_speed", "biv_shot",
+  "biv_shot_by_exercise",
+  "distribution", "segment_speed_dist", "segment_shots_dist", "segment_accuracy_dist", "trend_cc_strict_accuracy", "segment_zone_share", "segment_in_play", "rally_goal",
+  "segment_duration_dist",
+  "stroke_type_speed_dist",
+  "rally_length_dist", "rally_pace_dist", "rally_count_length", "rally_hazard", "rally_quality", "rally_quality_mean",
+  "h2h_shots", "h2h_run", "h2h_exercise_shots", "h2h_exercise_speed",
+  "h2h_rally_shots", "h2h_shot_type_speed",
+  "stroke_gap_dist",
+  "trend_cc_landing_tier", "trend_net_clearance", "drill_net_clearance_windows", "trend_volley_net_clearance", "net_clearance_dist", "trend_cc_accuracy_v_coach",
+  "fastest_strokes",
+  # #223/#224: backhand minus forehand by lesson, Stroke page (R/chart_data_bh_gap.R)
+  "bh_gap",
+  # Owner request 2026-12-21: median lean and turns by lesson and wing, Stroke page (R/chart_data_body_by_lesson.R)
+  "body_by_lesson"
+)
+
+# Plain static HTML-fragment tables (not JS/MATCHES-driven like the other
+# "Show as a table" dropdowns): file in charts/ -> target <table id="...">
+# in the template. Injected as a whole-element replacement, same idempotent
+# splice-by-unique-id pattern as the chart images above.
+TABLE_INJECTIONS <- c(
+  "segment_speed_table.html" = "table-segment-speed",
+  "spin_exercise_max_table.html" = "table-spin-exercise-max",
+  "exceptions_rallies_table.html" = "table-exceptions-rallies",
+  "rally_length_table.html"  = "table-rally-length",
+  "rally_split_table.html"   = "table-rally-split",
+  "sentinel_shots_table.html" = "table-sentinel-shots",
+  "long_run_rallies_table.html" = "table-long-run-rallies",
+  "fastest_strokes_table.html" = "table-fastest-strokes",
+  # #144: both used to be typed into the template by hand.
+  "hierarchy_audit_table.html" = "table-hierarchy-audit",
+  "dq_thresholds_table.html"   = "table-dq-thresholds",
+  # #222: what the call corrections changed, and where each checked rally went
+  "call_corrections_table.html" = "table-call-corrections",
+  "video_lineage_table.html"   = "table-video-lineage",
+  "dq_drift_table.html"        = "table-dq-drift",
+  # #159 (trend test) and #163 (missed-stroke estimate)
+  "dq_drift_trend_table.html"  = "table-dq-drift-trend",
+  "dq_session_gap_table.html"  = "table-dq-session-gaps",
+  "missed_strokes_table.html"  = "table-missed-strokes",
+  "missed_strokes_latest_table.html" = "table-missed-strokes-latest",
+  "chart_catalogue_table.html" = "table-chart-catalogue",
+  "drill_breaks_table.html"    = "table-drill-breaks",
+  "net_call_table.html"        = "table-net-call-check"
+)
+
+# Brief row-impact summary blurbs (user request, 2026-09-08): file in
+# charts/ -> target empty `<div class="callout" id="...">` placeholder in
+# the template. Same idempotent splice-by-unique-id pattern as
+# TABLE_INJECTIONS above, but the placeholder itself carries the wrapping
+# element (there's no `<div class="callout" id="X">%s</div>` sprintf --
+# the fragment file already IS the full inner content, and the placeholder
+# is the empty shell it replaces into).
+STAT_INJECTIONS <- c(
+  "exceptions_flagged_stat.html" = "stat-flagged-rallies",
+  "rally_split_stat.html"        = "stat-split-rallies"
+)
+
+#' Chart footer notes as the page merges them
+#'
+#' `charts/chart_notes.json` (written by [build_artifact_charts()]) with each
+#' `_coach` variant sharing its base chart's note, kept to the charts on the page.
+#' One home for that rule: the splice merges these into the page captions and the
+#' hand-typed-number gate treats the same notes as generated.
+#'
+#' @param paths [pipeline_paths()].
+#' @return A named list of character vectors, one per chart on the page.
+#' @export
+splice_chart_notes <- function(paths = pipeline_paths()) {
+notes_path <- file.path(paths$charts_dir, "chart_notes.json")
+if (!file.exists(notes_path)) stop("Missing chart notes (run make_artifact_charts.R first): ", notes_path)
+chart_notes <- lapply(jsonlite::read_json(notes_path), unlist)
+chart_notes <- merge_coach_notes(chart_notes)
+chart_notes[names(chart_notes) %in% CHART_NAMES]
+}
+
+#' Fill the page template and write the built page
+#'
+#' Body of `scripts/splice_charts.R` up to the write: tags and fills each chart
+#' block, injects the tables, notes, data blobs, diagrams and facts, and writes
+#' `paths$page_html` from `paths$page_template`. Refusing to publish is
+#' [run_page_gates()]'s job, run after this.
+#'
+#' @param paths [pipeline_paths()].
+#' @param ... Ignored; pass upstream targets here so they are dependencies (the changelog file
+#'   among them: the Changelog tab is a copy of it made at build time).
+#' @return Invisibly, `paths$page_html`.
+#' @export
+splice_page <- function(paths = pipeline_paths(), ...) {
+template_path <- paths$page_template
+chart_dir <- paths$charts_dir
+out_path <- paths$page_html
+
+if (!file.exists(template_path)) {
+  stop(
+    "Artifact template not found: ", template_path,
+    " -- see #4 for how to (re)create it (fetch the published",
+    " artifact's HTML and save it there)."
+  )
+}
+
+html <- readChar(template_path, file.info(template_path)$size, useBytes = TRUE)
+stopifnot("template read as empty" = nzchar(html))
+
+count_fixed <- function(pattern, x) lengths(regmatches(x, gregexpr(pattern, x, fixed = TRUE)))
+
+# ---- Step 1: tag each chart-img div with data-chart="<name>", if not
+# already tagged (idempotent -- safe to re-run on an already-tagged template,
+# and safe on a freshly re-fetched, untagged template). ----------------------
+untagged_tag <- '<div class="chart-img">'
+n_untagged <- count_fixed(untagged_tag, html)
+if (n_untagged > 0L) {
+  if (n_untagged != length(CHART_NAMES)) {
+    stop(sprintf(
+      "Expected %d untagged chart-img divs, found %d -- template structure changed; update CHART_NAMES in this script.",
+      length(CHART_NAMES), n_untagged
+    ))
+  }
+  for (name in CHART_NAMES) {
+    html <- sub(untagged_tag, sprintf('<div class="chart-img" data-chart="%s">', name), html, fixed = TRUE)
+  }
+  message("Tagged ", length(CHART_NAMES), " chart-img divs with data-chart attributes.")
+}
+
+# ---- Step 2: verify every expected tag is present exactly once -------------
+for (name in CHART_NAMES) {
+  n <- count_fixed(sprintf('data-chart="%s"', name), html)
+  if (n != 1L) {
+    stop(sprintf("Expected exactly 1 occurrence of data-chart=\"%s\", found %d", name, n))
+  }
+}
+
+# ---- Step 3: splice in fresh chart images, one chart block at a time ------
+# #65: chart payloads are no longer embedded as base64 -- at
+# 97.3% of file size (52 charts x 2 themes) they made the artifact's own
+# `action:"read"` publish gate unaffordable for a session with no prior
+# history against that URL, which is exactly the recurring
+# republish-refused/URL-churn problem #65 exists to fix. Charts are instead
+# uploaded once via the Artifact tool's `upload_asset` action (see
+# #124/#65 for the full migration) and referenced here by their
+# durable `/_blob/<id>` URL, read from charts/chart_asset_manifest.json --
+# a name:theme -> asset-id map written by that upload step, committed
+# alongside the SVGs it points at. This script only points <img src> at
+# the right URL; it has no access to the live Artifact API itself (see the
+# script's own header: "no API for that outside a Claude Code session").
+# Committed alongside the template it's paired with (charts/ itself is
+# entirely gitignored -- a build byproduct -- but this mapping is durable
+# state: the only record of which uploaded asset id is currently live for
+# each chart:theme, needed by every future splice run, not just this one).
+manifest_path <- paths$manifest
+if (!file.exists(manifest_path)) {
+  stop(
+    "Missing chart asset manifest: ", manifest_path,
+    " -- see #65/#124: chart SVGs must be uploaded via the",
+    " Artifact tool's upload_asset action before running this script,",
+    " with the returned ids recorded here."
+  )
+}
+asset_manifest <- jsonlite::fromJSON(manifest_path)
+
+asset_url <- function(name, theme) {
+  key <- paste0(name, "_", theme)
+  id <- asset_manifest[[key]]
+  if (is.null(id) || !nzchar(id)) {
+    stop(
+      "No asset id for '", key, "' in ", manifest_path,
+      " -- upload charts/", key, ".svg via the Artifact tool's",
+      " upload_asset action and add its id to the manifest first."
+    )
+  }
+  paste0("/_blob/", id)
+}
+
+# #145: the artifact host strips <style> from uploaded SVGs, so a
+# shape without its own inline fill renders solid black (lines drawn as
+# filled polygons over the gridlines). Refuse to splice any chart that still
+# depends on the stylesheet -- make_artifact_charts.R's save_both() inlines
+# the defaults via svg_inline_default_styles().
+unfilled <- vapply(CHART_NAMES, function(nm) {
+  sum(vapply(c("light", "dark"), function(th) {
+    f <- file.path(chart_dir, sprintf("%s_%s.svg", nm, th))
+    if (!file.exists(f)) stop("Missing chart SVG: ", f)
+    svg_shapes_missing_fill(readChar(f, file.info(f)$size, useBytes = TRUE))
+  }, integer(1)))
+}, integer(1))
+if (any(unfilled > 0L)) {
+  stop("Refusing to splice: chart SVG(s) with shapes that rely on the stripped <style> block (would render filled black): ",
+       paste(sprintf("%s (%d)", names(unfilled)[unfilled > 0L], unfilled[unfilled > 0L]), collapse = ", "))
+}
+
+chart_svg_dims <- function(name, theme) {
+  f <- file.path(chart_dir, sprintf("%s_%s.svg", name, theme))
+  if (!file.exists(f)) stop("Missing chart SVG: ", f)
+  svg_dimensions(readChar(f, file.info(f)$size, useBytes = TRUE))
+}
+
+splice_one <- function(html, name) {
+  light_url <- asset_url(name, "light")
+  dark_url  <- asset_url(name, "dark")
+
+  # (?s) so `.` spans the newlines between <div>, the two <img> lines, and
+  # </div>; non-greedy so this stops at THIS div's own close, not a later one.
+  # [^>]* after data-chart="%s" tolerates extra attributes on the opening
+  # tag -- #39 added id="<name>" to every chart-img div (for
+  # click-to-scroll anchors) after this pattern was written; an exact-match
+  # `">` immediately after data-chart's value broke the very first time this
+  # script ran again post-#39 (caught 2026-09-05 while relabelling
+  # effort_gap, not by any prior test -- worth a regression test, see below).
+  block_pat <- sprintf('(?s)<div class="chart-img" data-chart="%s"[^>]*>.*?</div>', name)
+  m <- regexpr(block_pat, html, perl = TRUE)
+  if (m == -1L) stop("Could not locate chart-img block for: ", name)
+  block <- regmatches(html, m)
+
+  # The URL goes in data-src, never src (#179): the page sets src only
+  # on the image its theme, page and tab are showing, so a chart costs one image
+  # request when it is looked at, not two at page open. Any prior `src="..."` or
+  # `data-src="..."` (base64 data URI or an earlier /_blob/<id>) is replaced,
+  # not appended to, so re-running after a chart changes and was re-uploaded
+  # correctly drops the stale id.
+  new_block <- sub(
+    '(class="cimg-light" )(?:data-)?src="[^"]*"',
+    paste0("\\1data-src=\"", light_url, "\""), block, perl = TRUE
+  )
+  new_block <- sub(
+    '(class="cimg-dark" )(?:data-)?src="[^"]*"',
+    paste0("\\1data-src=\"", dark_url, "\""), new_block, perl = TRUE
+  )
+  if (grepl('<img class="cimg-[a-z]+" src=', new_block)) {
+    stop("Splice verification failed for: ", name, " (an <img> still has a src attribute)")
+  }
+  if (!grepl(light_url, new_block, fixed = TRUE) || !grepl(dark_url, new_block, fixed = TRUE)) {
+    stop("Splice verification failed for: ", name, " (new asset URL not found in updated block)")
+  }
+
+  # #184: reserve the image's height before it loads (it has no src until its
+  # tab shows), so a tab is as tall at once as it will be and a scroll to its tab bar
+  # is not cut short. Light and dark are the same size, or the page would jump on a theme change.
+  dl <- chart_svg_dims(name, "light")
+  dd <- chart_svg_dims(name, "dark")
+  if (!isTRUE(all.equal(dl, dd))) {
+    stop(sprintf("Chart %s: light is %s and dark is %s; the two must match.", name,
+                 paste(dl, collapse = " x "), paste(dd, collapse = " x ")))
+  }
+  new_block <- set_img_dimensions(new_block, dl[1], dl[2])
+
+  # Literal (fixed = TRUE) whole-block substitution -- `block` was located
+  # uniquely via its data-chart attribute, so this cannot touch another
+  # chart's block, and avoids any backreference-escaping risk in the
+  # replacement text.
+  sub(block, new_block, html, fixed = TRUE)
+}
+
+n_before <- count_fixed('<div class="chart-img"', html)
+for (name in CHART_NAMES) {
+  html <- splice_one(html, name)
+}
+n_after <- count_fixed('<div class="chart-img"', html)
+if (n_before != n_after || n_after != length(CHART_NAMES)) {
+  stop(sprintf(
+    "Structural integrity check failed: %d chart-img divs before splicing, %d after (expected %d).",
+    n_before, n_after, length(CHART_NAMES)
+  ))
+}
+n_img <- count_fixed("<img class=\"cimg-", html)
+if (n_img != 2L * length(CHART_NAMES)) {
+  stop(sprintf("Expected %d <img> tags after splicing, found %d.", 2L * length(CHART_NAMES), n_img))
+}
+
+# ---- Step 4: inject static table-fragment HTML into its <table id="..."> --
+inject_table <- function(html, file, target_id) {
+  path <- file.path(chart_dir, file)
+  if (!file.exists(path)) stop("Missing table fragment (run make_artifact_charts.R first): ", path)
+  fragment <- readChar(path, file.info(path)$size, useBytes = TRUE)
+  stopifnot("table fragment read as empty" = nzchar(fragment))
+
+  block_pat <- sprintf('(?s)<table id="%s">.*?</table>', target_id)
+  m <- regexpr(block_pat, html, perl = TRUE)
+  if (m == -1L) stop("Could not locate <table id=\"", target_id, "\"> in template")
+  block <- regmatches(html, m)
+
+  new_block <- sprintf('<table id="%s">%s</table>', target_id, fragment)
+  if (!grepl(fragment, new_block, fixed = TRUE)) {
+    stop("Table injection verification failed for: ", target_id)
+  }
+  sub(block, new_block, html, fixed = TRUE)
+}
+for (i in seq_along(TABLE_INJECTIONS)) {
+  html <- inject_table(html, names(TABLE_INJECTIONS)[i], TABLE_INJECTIONS[i])
+}
+for (target_id in TABLE_INJECTIONS) {
+  if (count_fixed(sprintf('<table id="%s">', target_id), html) != 1L) {
+    stop("Expected exactly 1 occurrence of <table id=\"", target_id, "\"> after injection")
+  }
+}
+
+# ---- Step 4b: inject row-impact-summary fragments into their
+# `<div class="callout" id="...">` container -------------------------------
+# Idempotent like inject_table() above: matches the container by id
+# regardless of whether it's still the empty placeholder (first run) or
+# already holds a previous run's content (every run after) -- a fixed
+# empty-placeholder string, as this originally read, breaks on the second
+# splice (caught live 2026-09-09, re-running after adding a new session).
+inject_stat <- function(html, file, target_id) {
+  path <- file.path(chart_dir, file)
+  if (!file.exists(path)) stop("Missing stat fragment (run make_artifact_charts.R first): ", path)
+  fragment <- readChar(path, file.info(path)$size, useBytes = TRUE)
+  stopifnot("stat fragment read as empty" = nzchar(fragment))
+
+  block_pat <- sprintf('(?s)<div class="callout" id="%s">.*?</div>', target_id)
+  m <- regexpr(block_pat, html, perl = TRUE)
+  if (m == -1L) stop("Could not locate <div class=\"callout\" id=\"", target_id, "\"> in template")
+  block <- regmatches(html, m)
+
+  new_block <- sprintf('<div class="callout" id="%s">%s</div>', target_id, fragment)
+  if (!grepl(fragment, new_block, fixed = TRUE)) {
+    stop("Stat injection verification failed for: ", target_id)
+  }
+  sub(block, new_block, html, fixed = TRUE)
+}
+for (i in seq_along(STAT_INJECTIONS)) {
+  html <- inject_stat(html, names(STAT_INJECTIONS)[i], STAT_INJECTIONS[i])
+}
+for (target_id in STAT_INJECTIONS) {
+  if (count_fixed(sprintf('<div class="callout" id="%s">', target_id), html) != 1L) {
+    stop("Expected exactly 1 occurrence of <div class=\"callout\" id=\"", target_id, "\"> after injection")
+  }
+}
+
+# ---- Step 5: inject the reproducibly-generated MATCHES JS data blob -------
+# The site's own `var MATCHES = [...]` literal drives the Overview table and
+# Sessions cards. Was hand-typed outside this pipeline until 2026-09-01 (see
+# make_artifact_charts.R's matches_for_json/matches_json) -- now generated
+# and injected the same idempotent way as everything else.
+matches_json_path <- file.path(chart_dir, "matches.json")
+if (!file.exists(matches_json_path)) {
+  stop("Missing charts/matches.json (run make_artifact_charts.R first): ", matches_json_path)
+}
+matches_json <- readChar(matches_json_path, file.info(matches_json_path)$size, useBytes = TRUE)
+stopifnot("matches.json read as empty" = nzchar(matches_json))
+matches_block_pat <- "(?s)var MATCHES = \\[.*?\\];"
+m_matches <- regexpr(matches_block_pat, html, perl = TRUE)
+if (m_matches == -1L) stop("Could not locate `var MATCHES = [...];` in template")
+old_matches_block <- regmatches(html, m_matches)
+new_matches_block <- paste0("var MATCHES = ", matches_json, ";")
+if (!grepl(matches_json, new_matches_block, fixed = TRUE)) {
+  stop("MATCHES injection verification failed")
+}
+html <- sub(old_matches_block, new_matches_block, html, fixed = TRUE)
+if (count_fixed("var MATCHES = ", html) != 1L) {
+  stop("Expected exactly 1 occurrence of `var MATCHES = ` after injection")
+}
+
+# ---- Step 5a2: inject the reproducibly-generated DRILL_INSTANCES JS blob --
+# #132: per-drill-instance elapsed time for segment_shots_dist/
+# segment_accuracy_dist's "Show as a table" companions. Same pattern as the
+# MATCHES injection immediately above, one JSON file -> one `var X = [...];`
+# JS literal, idempotent. Named DRILL_INSTANCES, not SEGMENTS -- the latter
+# would trip test-nomenclature.R's banned-word check on the published page
+# (a JS variable name is prose-adjacent text that check scans, same
+# reasoning as the `drill` field name in make_artifact_charts.R).
+drill_instances_json_path <- file.path(chart_dir, "drill_instances.json")
+if (!file.exists(drill_instances_json_path)) {
+  stop("Missing charts/drill_instances.json (run make_artifact_charts.R first): ", drill_instances_json_path)
+}
+drill_instances_json <- readChar(drill_instances_json_path, file.info(drill_instances_json_path)$size, useBytes = TRUE)
+stopifnot("drill_instances.json read as empty" = nzchar(drill_instances_json))
+drill_instances_block_pat <- "(?s)var DRILL_INSTANCES = \\[.*?\\];"
+m_drill_instances <- regexpr(drill_instances_block_pat, html, perl = TRUE)
+if (m_drill_instances == -1L) stop("Could not locate `var DRILL_INSTANCES = [...];` in template")
+old_drill_instances_block <- regmatches(html, m_drill_instances)
+new_drill_instances_block <- paste0("var DRILL_INSTANCES = ", drill_instances_json, ";")
+if (!grepl(drill_instances_json, new_drill_instances_block, fixed = TRUE)) {
+  stop("DRILL_INSTANCES injection verification failed")
+}
+html <- sub(old_drill_instances_block, new_drill_instances_block, html, fixed = TRUE)
+if (count_fixed("var DRILL_INSTANCES = ", html) != 1L) {
+  stop("Expected exactly 1 occurrence of `var DRILL_INSTANCES = ` after injection")
+}
+
+# ---- Step 5b: inject PLAYER_CHART_URLS for the John/Coach toggle ----------
+# #64. Toggle-eligible charts have BOTH a guest (already in
+# CHART_NAMES) and a "<name>_coach" variant uploaded to the manifest but NOT
+# given their own chart-img block (see make_artifact_charts.R's
+# trend_acc_coach/biv_shots_coach comments for why: swapping the existing
+# two <img> srcs client-side is simpler than a second div + CSS combinator
+# explosion across theme x player). Growing this list is the whole
+# remaining scope of #64 -- add a name here once its "<name>_coach_light/
+# dark" pair exists in the manifest, no other structural change needed.
+PLAYER_TOGGLE_CHARTS <- c(
+  "trend_acc", "biv_shots", "trend_dist", "trend_wing_shots", "trend_wing_speed", "biv_speed",
+  "segment_shots_dist", "segment_accuracy_dist", "segment_speed_dist",
+  "trend_exercise_speed", "trend_exercise_shots", "trend_exercise_accuracy",
+  "biv_exercise", "biv_exercise_shots_acc",
+  "segment_fh_share", "stroke_type_speed_dist", "shot_quartile_trend"
+)
+player_chart_urls <- list()
+for (name in PLAYER_TOGGLE_CHARTS) {
+  # The Coach image replaces John's in the same box. Where the two sizes differ (axes fitted to
+  # each player's data, #183) the box resizes when the Coach image arrives, below the
+  # tab bar only: say so, do not stop (#184).
+  if (!isTRUE(all.equal(chart_svg_dims(name, "light"), chart_svg_dims(paste0(name, "_coach"), "light")))) {
+    message(sprintf("Note: %s: the Coach chart is a different size from John's, so its box resizes on the toggle.", name))
+  }
+  player_chart_urls[[name]] <- list(
+    guest = list(light = asset_url(name, "light"),        dark = asset_url(name, "dark")),
+    coach = list(light = asset_url(paste0(name, "_coach"), "light"), dark = asset_url(paste0(name, "_coach"), "dark"))
+  )
+}
+player_urls_json <- jsonlite::toJSON(player_chart_urls, auto_unbox = TRUE)
+player_block_pat <- "var PLAYER_CHART_URLS = \\{.*?\\};"
+m_player <- regexpr(player_block_pat, html, perl = TRUE)
+if (m_player == -1L) stop("Could not locate `var PLAYER_CHART_URLS = {...};` placeholder in template")
+old_player_block <- regmatches(html, m_player)
+new_player_block <- paste0("var PLAYER_CHART_URLS = ", player_urls_json, ";")
+if (!grepl(player_urls_json, new_player_block, fixed = TRUE)) {
+  stop("PLAYER_CHART_URLS injection verification failed")
+}
+html <- sub(old_player_block, new_player_block, html, fixed = TRUE)
+if (count_fixed("var PLAYER_CHART_URLS = ", html) != 1L) {
+  stop("Expected exactly 1 occurrence of `var PLAYER_CHART_URLS = ` after injection")
+}
+message(sprintf("Injected PLAYER_CHART_URLS for %d toggle-eligible chart(s).", length(PLAYER_TOGGLE_CHARTS)))
+
+# ---- Step 6: regenerate the chart-catalogue mermaid diagram --------------
+# #36. chart_catalogue_mermaid() existed and was exported but was
+# called from NOWHERE -- the diagram in the template was hand-maintained, so
+# the generator and the shipped page drifted apart silently. That is why the
+# tooltip issue was "fixed" three times and kept coming back: each fix landed
+# in the function, and only reached the page if someone also hand-edited the
+# HTML. It also left the diagram's own edge counts stale (the template said
+# PG_TRENDS -->|6| LV_SESSION while the catalogue had moved on).
+#
+# Wiring it here makes chart_catalogue_mermaid() the single source of truth,
+# so the tooltip-length tests in test-chart_catalogue.R now guard what
+# actually ships rather than a copy nobody reads.
+mermaid_blocks <- regmatches(
+  html, gregexpr('(?s)<pre class="mermaid"[^>]*>.*?</pre>', html, perl = TRUE)
+)[[1]]
+cat_idx <- grep("PG_OVERVIEW", mermaid_blocks, fixed = TRUE)
+if (length(cat_idx) != 1L) {
+  stop(sprintf(
+    "Expected exactly 1 chart-catalogue mermaid block (containing PG_OVERVIEW), found %d",
+    length(cat_idx)
+  ))
+}
+old_mermaid <- mermaid_blocks[[cat_idx]]
+open_tag <- sub('(?s)^(<pre class="mermaid"[^>]*>).*$', "\\1", old_mermaid, perl = TRUE)
+new_mermaid <- paste0(open_tag, "\n", chart_catalogue_mermaid(), "\n</pre>")
+html <- sub(old_mermaid, new_mermaid, html, fixed = TRUE)
+if (count_fixed("PG_OVERVIEW", html) < 1L) {
+  stop("Mermaid regeneration verification failed: PG_OVERVIEW absent after substitution")
+}
+message("Regenerated the chart-catalogue mermaid diagram from chart_catalogue_mermaid().")
+
+# ---- Step 6b: regenerate the processing-pipeline diagram ------------------
+# #146 (#87's request): session -> drill -> rally -> stroke, with
+# every threshold taken from dq_params(). Replaces a hand-written diagram
+# that listed tables but not the rules that build them. Identified by its
+# PL_SESSION node, like the catalogue diagram by PG_OVERVIEW above.
+mermaid_blocks <- regmatches(
+  html, gregexpr('(?s)<pre class="mermaid"[^>]*>.*?</pre>', html, perl = TRUE)
+)[[1]]
+pl_idx <- grep("PL_SESSION", mermaid_blocks, fixed = TRUE)
+if (length(pl_idx) != 1L) {
+  stop(sprintf("Expected exactly 1 processing-pipeline mermaid block (containing PL_SESSION), found %d", length(pl_idx)))
+}
+old_pl <- mermaid_blocks[[pl_idx]]
+pl_open <- sub('(?s)^(<pre class="mermaid"[^>]*>).*$', "\\1", old_pl, perl = TRUE)
+html <- sub(old_pl, paste0(pl_open, "\n", processing_pipeline_mermaid(), "\n</pre>"), html, fixed = TRUE)
+message("Regenerated the processing-pipeline mermaid diagram from processing_pipeline_mermaid().")
+
+# ---- Step 6c: regenerate the fetch-to-page pipeline diagram ---------------
+# Owner 2026-11-23: its hover text had been cut to 55 characters by Step 7 on
+# an earlier run (the hand-written click lines were the only copy), and the
+# script boxes had no link to their code. Built from pipeline_nodes() now, so
+# the full text is regenerated every run. Identified by its UPSEG node.
+mermaid_blocks <- regmatches(
+  html, gregexpr('(?s)<pre class="mermaid"[^>]*>.*?</pre>', html, perl = TRUE)
+)[[1]]
+fp_idx <- grep("UPSEG", mermaid_blocks, fixed = TRUE)
+if (length(fp_idx) != 1L) {
+  stop(sprintf("Expected exactly 1 fetch-to-page mermaid block (containing UPSEG), found %d", length(fp_idx)))
+}
+old_fp <- mermaid_blocks[[fp_idx]]
+fp_open <- sub('(?s)^(<pre class="mermaid"[^>]*>).*$', "\\1", old_fp, perl = TRUE)
+html <- sub(old_fp, paste0(fp_open, "\n", fetch_pipeline_mermaid(), "\n</pre>"), html, fixed = TRUE)
+message("Regenerated the fetch-to-page pipeline diagram from fetch_pipeline_mermaid().")
+
+# ---- Step 7: real tooltips, not native `title` attributes ----------------
+# The user hovered the published page and confirmed: still one line, no breaks.
+# So "&#10;" does NOT survive to a line break on the claude.ai Artifacts host,
+# whatever two headless harnesses reported. Mermaid there is rendered by the
+# host, so its config is not ours to set, and a native `title` tooltip cannot
+# be styled or wrapped by us at all.
+#
+# Stop pushing multi-line text through mermaid. Instead:
+#   1. lift each node's full tooltip into a JS map keyed by node id, and
+#   2. leave a SHORT native tooltip behind as the fallback, so if the custom
+#      handler never runs the hover is still readable rather than a 228-char
+#      line.
+# The page's own JS then renders the full text as a positioned div after the
+# host has drawn the diagram. This depends on nothing the host controls except
+# that our own script runs.
+# Only inside <pre class="mermaid"> blocks. A naive whole-document scan also
+# matches the string `click NODE "#id" "tooltip"` inside a JS comment on this
+# page, which then lands in the map as a bogus "NODE" entry.
+tip_pat <- '(click (\\w+) "[^"]*" ")([^"]*)(")'
+mermaid_span <- '(?s)<pre class="mermaid"[^>]*>.*?</pre>'
+mm <- gregexpr(mermaid_span, html, perl = TRUE)
+mermaid_src <- regmatches(html, mm)[[1]]
+tip_hits <- unlist(lapply(mermaid_src, function(b) {
+  regmatches(b, gregexpr(tip_pat, b, perl = TRUE))[[1]]
+}))
+tips_map <- list()
+if (length(tip_hits) > 0L) {
+  shortened <- vapply(tip_hits, function(one) {
+    node <- sub(tip_pat, "\\2", one, perl = TRUE)
+    body <- sub(tip_pat, "\\3", one, perl = TRUE)
+    # "\u00a7" marks genuine list items (chart titles) from the generator.
+    # Anything else is prose: flatten any legacy "&#10;" wrapping back into one
+    # item and let the tooltip element wrap it with CSS -- splitting prose on
+    # old wrap points would render a paragraph as a stack of fragments.
+    if (grepl("\u00a7", body, fixed = TRUE)) {
+      parts <- trimws(unlist(strsplit(body, "\u00a7", fixed = TRUE)))
+    } else {
+      parts <- trimws(gsub("[[:space:]]+", " ", gsub("&#10;", " ", body, fixed = TRUE)))
+    }
+    parts <- parts[nzchar(parts)]
+    tips_map[[node]] <<- parts
+    # Fallback shown by the host's own Mermaid tooltip, which is what viewers
+    # see on the published page: the full text, never cut short (owner
+    # 2026-11-23: "make the box big enough to display all the text").
+    short <- paste(parts, collapse = "; ")
+    if (is.na(short)) short <- ""
+    sub(tip_pat, paste0("\\1", short, "\\4"), one, perl = TRUE)
+  }, character(1), USE.NAMES = FALSE)
+  names(shortened) <- tip_hits
+  mermaid_src <- vapply(mermaid_src, function(b) {
+    hits <- regmatches(b, gregexpr(tip_pat, b, perl = TRUE))[[1]]
+    for (one in hits) b <- sub(one, shortened[[one]], b, fixed = TRUE)
+    b
+  }, character(1), USE.NAMES = FALSE)
+  regmatches(html, mm) <- list(mermaid_src)
+}
+tips_json <- jsonlite::toJSON(tips_map, auto_unbox = FALSE)
+# Line-anchored: tooltip prose contains semicolons, so "[^;]*" matched only
+# part of an already-injected block on a re-run and left a corrupt tail.
+old_tips_block <- regmatches(html, regexpr("var MERMAID_TIPS = [^\n]*", html))
+if (length(old_tips_block) != 1L) {
+  stop("Expected exactly 1 `var MERMAID_TIPS = ...;` placeholder in the template")
+}
+html <- sub(old_tips_block, paste0("var MERMAID_TIPS = ", tips_json, ";"), html, fixed = TRUE)
+message(sprintf(
+  "Lifted %d mermaid tooltips into MERMAID_TIPS; native fallbacks keep the full text.",
+  length(tips_map)
+))
+
+# ---- Step 7a: regenerate the node maps the tooltip JS uses ---------------
+# #146: MERMAID_LABEL_TO_ID (rendered label -> node id) and
+# MERMAID_LINKS (node id -> in-page link) were typed into the template by
+# hand and had drifted from the diagrams. Derived from the diagram source
+# now; a node whose click target is external keeps its existing in-page link.
+mm_src <- regmatches(html, gregexpr('(?s)<pre class="mermaid"[^>]*>.*?</pre>', html, perl = TRUE))[[1]]
+old_links_line <- regmatches(html, regexpr("var MERMAID_LINKS = [^\n]*", html))
+old_labels_line <- regmatches(html, regexpr("var MERMAID_LABEL_TO_ID = [^\n]*", html))
+if (length(old_links_line) != 1L || length(old_labels_line) != 1L) {
+  stop("Expected exactly 1 `var MERMAID_LINKS` and 1 `var MERMAID_LABEL_TO_ID` line in the template")
+}
+existing_links <- unlist(jsonlite::fromJSON(sub("^var MERMAID_LINKS = (.*);\\s*$", "\\1", old_links_line)))
+maps <- mermaid_node_maps(mm_src, existing_links)
+# A pipeline box that links to its code still jumps to its page section from
+# the tooltip; MERMAID_CODE carries the code link itself.
+pn <- pipeline_nodes()
+pn_page <- stats::setNames(pn$page_href, pn$node)
+maps$links <- c(maps$links[!names(maps$links) %in% pn$node], pn_page[!is.na(pn_page)])
+pn_code <- pn[!is.na(pn$code_href), ]
+code_map <- stats::setNames(lapply(seq_len(nrow(pn_code)), function(i) list(label = pn_code$code_label[i], href = pn_code$code_href[i])), pn_code$node)
+old_code_line <- regmatches(html, regexpr("var MERMAID_CODE = [^\n]*", html))
+if (length(old_code_line) != 1L) stop("Expected exactly 1 `var MERMAID_CODE = ...;` line in the template")
+html <- sub(old_code_line, paste0("var MERMAID_CODE = ", jsonlite::toJSON(code_map, auto_unbox = TRUE), ";"), html, fixed = TRUE)
+html <- sub(old_links_line, paste0("var MERMAID_LINKS = ", jsonlite::toJSON(as.list(maps$links), auto_unbox = TRUE), ";"), html, fixed = TRUE)
+html <- sub(old_labels_line, paste0("var MERMAID_LABEL_TO_ID = ", jsonlite::toJSON(as.list(maps$label_to_id), auto_unbox = TRUE), ";"), html, fixed = TRUE)
+message(sprintf("Regenerated mermaid node maps: %d labels, %d links.", length(maps$label_to_id), length(maps$links)))
+
+# ---- Step 7a2: chart headings come from the catalogue (#152) ---
+html <- set_chart_headings(html, chart_catalogue())
+message(sprintf("Set chart headings from the catalogue (%d chart(s) have no heading in their panel: %s).",
+                length(attr(html, "skipped")), paste(attr(html, "skipped"), collapse = ", ")))
+attr(html, "skipped") <- NULL
+
+# ---- Step 7a3: advanced (hidden) tabs must come last in each tab row -----
+# The default tab is the first one; an advanced tab before a normal one
+# breaks that rule's guarantee and reads as a gap when hidden.
+bad_rows <- advanced_tabs_not_last(html)
+if (length(bad_rows) > 0L) {
+  stop("Refusing to publish: tab row(s) with a normal tab after an advanced tab: ",
+       paste(bad_rows, collapse = ", "), ". Move the data-advanced tab(s) to the end of the row.")
+}
+
+# ---- Step 7a4: every page sits inside the page wrapper (#155) --
+# A stray </div> once pushed Rally, Stroke and the internal pages outside
+# .wrap, so they lined up with the window edge, not the page buttons.
+bad_pages <- pages_outside_wrap(html)
+if (length(bad_pages) > 0L) {
+  stop("Refusing to publish: page(s) outside the page wrapper: ", paste(bad_pages, collapse = ", "),
+       ". Look for a stray or missing </div> before the first one listed.")
+}
+
+# ---- Step 7b: fill every data-derived number in the page's prose --------
+# #144. Each <span data-fact="key"> gets its value from
+# charts/page_facts.json, written by make_artifact_charts.R from the same
+# data the charts use. fill_page_facts() errors on a key the build did not
+# compute, so a new placeholder cannot silently stay empty.
+facts_path <- file.path(chart_dir, "page_facts.json")
+if (!file.exists(facts_path)) stop("Missing page facts (run make_artifact_charts.R first): ", facts_path)
+page_facts <- jsonlite::fromJSON(facts_path)
+# Generated HTML blocks first (the Latest-session callout, the Glossary), so a
+# data-fact span inside one is filled by the text step below.
+html_facts_path <- file.path(chart_dir, "page_html_facts.json")
+if (!file.exists(html_facts_path)) stop("Missing page HTML facts (run make_artifact_charts.R first): ", html_facts_path)
+# The Changelog tab (#171) is one more generated block: CHANGELOG.md as it is when the
+# page is built, after the private-data scan (R/changelog_page.R). Re-run the build after the
+# changelog changes.
+html_facts <- c(jsonlite::fromJSON(html_facts_path),
+                list(changelog = changelog_tab_html(paths$changelog, allow = changelog_allowlist(paths$changelog_allow))))
+html <- fill_page_html_facts(html, html_facts)
+html <- fill_page_facts(html, page_facts)
+message(sprintf("Filled %d page fact(s) from %s.", length(page_facts), facts_path))
+
+# ---- Step 7b2: chart footers become part of the page caption --------------
+# The plot caption (footer) is no longer drawn inside the image (save_both()
+# strips it, R/chart_notes.R); make_artifact_charts.R writes it as bullets to
+# charts/chart_notes.json and they are merged into each chart's page caption
+# here. A "_coach" variant shares its base chart's caption, so only the
+# charts on the page are injected.
+chart_notes <- splice_chart_notes(paths)
+html <- inject_chart_notes(html, chart_notes)
+message(sprintf("Merged footer notes into the page caption of %d chart(s).", attr(html, "injected")))
+attr(html, "injected") <- NULL
+
+# ---- Step 7c: "Download data (CSV)" link under each chart and table -------
+# #169. make_artifact_charts.R writes the data behind each chart and
+# table to charts/data/; the files are uploaded as artifact assets and their
+# ids recorded in the manifest as `data_<chart>` and `data_table_<id>`. An
+# item with no id in the manifest gets no link (never a broken one).
+html <- inject_data_links(html, CHART_NAMES, unname(TABLE_INJECTIONS), asset_manifest)
+n_data_links <- attr(html, "injected")
+n_data_skipped <- attr(html, "skipped")
+attr(html, "injected") <- NULL
+attr(html, "skipped") <- NULL
+message(sprintf("Data links: %d injected, %d skipped (no data_* id in %s).",
+                n_data_links, n_data_skipped, manifest_path))
+
+# ---- Step 7c2: text under every static chart moves into its pop-up -------
+# #179 ask 24. After the footer notes are merged (Step 7b2), so the
+# pop-up holds the whole caption; data-fact spans inside are already filled.
+html <- captions_to_popups(html, CHART_NAMES)
+message(sprintf("Moved %d chart caption(s) into 'About this chart' pop-ups.", attr(html, "moved")))
+attr(html, "moved") <- NULL
+
+# ---- Step 7c2b: a note's qualifier moves into a pop-up on its lead phrase ---
+# Owner template 2026-11-24 (#181): "lead phrase" stays visible, the
+# explanation after it sits in a pop-up (R/lead_popups.R, lead_popup_leads()).
+html <- lead_detail_popups(html, lead_popup_leads(), strict = TRUE)
+message(sprintf("Moved the qualifier of %d note(s) into a pop-up on the lead phrase.", attr(html, "moved")))
+html <- as.character(html)
+
+# ---- Step 7c3: every table heading and row label gets a pop-up ------------
+# #179 ask 17. Definitions come from table_definitions() (R/
+# table_definitions.R), the one home; a label with no entry stops the build.
+# The tables the page builds in the browser read the same definitions from
+# TABLE_DEFS.
+table_defs <- table_definitions()
+html <- add_table_popups(html, table_defs)
+table_gaps <- attr(html, "gaps")
+attr(html, "gaps") <- NULL
+if (nrow(table_gaps) > 0L) {
+  stop(sprintf("Refusing to publish: %d table heading(s) or row label(s) with no definition in table_definitions():\n%s",
+               nrow(table_gaps), paste(sprintf("  [%s] %s: %s", table_gaps$table, table_gaps$kind, table_gaps$label), collapse = "\n")))
+}
+old_td_line <- regmatches(html, regexpr("var TABLE_DEFS = [^\n]*", html))
+if (length(old_td_line) != 1L) stop("Expected exactly 1 `var TABLE_DEFS = ...;` line in the template")
+html <- td_replace_first(html, old_td_line, paste0("var TABLE_DEFS = ", table_definitions_json(table_defs), ";"))
+message(sprintf("Table pop-ups: every heading and row label has a definition (%d in the home).", nrow(table_defs)))
+
+# ---- Step 7d: meta for the interactive speed vs net clearance chart ------
+# #170 (trial). The chart's drills, their order and colours come
+# from R/drill_order.R (never typed in the page); its data URL comes from the
+# manifest keys data_speed_clearance_json / data_speed_clearance. A key with no
+# id yet becomes null, and the page then shows "Data not available yet".
+sc_url <- function(key) {
+  id <- asset_manifest[[key]]
+  if (is.null(id) || is.na(id) || !nzchar(id)) NULL else paste0("/_blob/", id)
+}
+sc_meta <- list(
+  drills  = as.list(unname(drill_labels())),
+  colours = list(light = as.list(drill_colours(FALSE)), dark = as.list(drill_colours(TRUE))),
+  json    = sc_url("data_speed_clearance_json"),
+  csv     = sc_url("data_speed_clearance"),
+  # Height of the net centre (m), the page's "net" reference line: one home,
+  # dq_params().
+  net_m   = dq_params()$net_height_centre_m,
+  # #179 ask 21: the variables the x and y lists offer (key, axis label),
+  # from speed_clearance_variables(); the page types neither.
+  vars    = lapply(seq_len(nrow(speed_clearance_variables())),
+                   function(i) as.list(speed_clearance_variables()[i, ]))
+)
+sc_meta_json <- jsonlite::toJSON(sc_meta, auto_unbox = TRUE, null = "null")
+old_sc_line <- regmatches(html, regexpr("var SPEED_CLEARANCE_META = [^\n]*", html))
+if (length(old_sc_line) != 1L) stop("Expected exactly 1 `var SPEED_CLEARANCE_META = ...;` line in the template")
+html <- sub(old_sc_line, paste0("var SPEED_CLEARANCE_META = ", sc_meta_json, ";"), html, fixed = TRUE)
+message(sprintf("Injected SPEED_CLEARANCE_META (data url: %s).",
+                if (is.null(sc_meta$json) && is.null(sc_meta$csv)) "none yet" else "set"))
+
+# ---- Step 7d2: meta for the interactive rally value chart -----------------
+# Owner request 2026-11-22. Drills from rally_explorer_drills() (R/rally_quality.R:
+# the two cross-court drills, then the early and late volley drills, #179); data
+# URL from the manifest. Rally
+# colours run light red (first rally) to dark red (last); dark mode keeps the
+# last rally bright enough to read on the near-black page.
+rv_meta <- list(
+  drills  = as.list(unname(rally_explorer_drills())),
+  reds    = list(light = c("#F4A3A3", "#7A0A0A"), dark = c("#F9C4C4", "#E0302A")),
+  json    = sc_url("data_rally_value_explorer_json"),
+  csv     = sc_url("data_rally_value_explorer")
+)
+# Owner 2026-11-23: grade colours, earlier-session grey and the tables' column
+# headings with their hover definitions, all written by the build
+# (R/rally_quality.R rally_explorer_columns(); make_artifact_charts.R).
+rv_extra_path <- file.path(chart_dir, "rally_explorer_meta.json")
+if (!file.exists(rv_extra_path)) stop("Missing ", rv_extra_path, ": run scripts/make_artifact_charts.R first")
+rv_meta <- c(rv_meta, jsonlite::fromJSON(rv_extra_path, simplifyVector = FALSE))
+rv_meta_json <- jsonlite::toJSON(rv_meta, auto_unbox = TRUE, null = "null")
+old_rv_line <- regmatches(html, regexpr("var RALLY_VALUE_META = [^\n]*", html))
+if (length(old_rv_line) != 1L) stop("Expected exactly 1 `var RALLY_VALUE_META = ...;` line in the template")
+html <- sub(old_rv_line, paste0("var RALLY_VALUE_META = ", rv_meta_json, ";"), html, fixed = TRUE)
+message(sprintf("Injected RALLY_VALUE_META (data url: %s).",
+                if (is.null(rv_meta$json) && is.null(rv_meta$csv)) "none yet" else "set"))
+
+# ---- Step 7d3: the decimals table for the page's own formatters ----------
+# Owner 2026-11-25 (#184): display_precision() is the one home; the browser's
+# formatters read DISPLAY_PRECISION, written here, never a number typed in the page.
+old_dp_line <- regmatches(html, regexpr("var DISPLAY_PRECISION = [^\n]*", html))
+if (length(old_dp_line) != 1L) stop("Expected exactly 1 `var DISPLAY_PRECISION = ...;` line in the template")
+html <- sub(old_dp_line, paste0("var DISPLAY_PRECISION = ", jsonlite::toJSON(as.list(display_precision()), auto_unbox = TRUE), ";"), html, fixed = TRUE)
+message("Injected DISPLAY_PRECISION from display_precision().")
+
+# ---- Step 7e: tab order -------------------------------------------------
+# The first tabs of a page come from tab_priority() (R/artifact_tabsets.R);
+# the rest keep their template order.
+html <- apply_tab_priority(html, tab_priority(), tab_last())
+
+# ---- Step 7f: no numeric range breaks across lines (#181) ------
+# "7.8 to 20.3" and "26 Oct to 17 Nov" stay on one line: the spaces inside a
+# range become non-breaking spaces, in every text node of the page (not in tags,
+# scripts or styles). Re-running changes nothing.
+html <- nbsp_numeric_ranges(html)
+message(sprintf("Non-breaking numeric ranges: %d changed.", attr(html, "n")))
+html <- as.character(html)
+
+writeChar(html, out_path, eos = NULL, useBytes = TRUE)
+message(sprintf(
+  "Spliced %d charts and %d table(s) into %s (%d bytes).",
+  length(CHART_NAMES), length(TABLE_INJECTIONS), out_path, file.info(out_path)$size
+))
+invisible(out_path)
+}
+
+#' The nine checks a built page must pass before it is published
+#'
+#' Steps 8 to 12 of `scripts/splice_charts.R`, run on the page [splice_page()]
+#' wrote: no stacked card set, no reference to the private issue tracker, no
+#' hand-typed data-dependent number, no chart subtitle that repeats the question
+#' beside it, and no number with more decimals than [display_precision()] allows;
+#' then (2026-12-25) no venue name from the database's `location` column and no
+#' Calendar or Weather tab ([page_venue_hits()], [page_withheld_hits()]); then no time of day in the
+#' page's data or the published data files ([page_time_gate()]); then no clock-shaped time of day in the page's text, tables or chart SVGs ([page_time_value_gate()]); then every asset the page links to must have been uploaded
+#' as the local file is now ([page_upload_gate()]).
+#' A failed gate stops with the script's own "Refusing to publish" message.
+#'
+#' @param paths [pipeline_paths()].
+#' @param ... Ignored; pass the built page (a targets dependency).
+#' @return A data frame with one row per gate (`gate`, `status`); every row is
+#'   `"PASS"`, because a gate that fails stops the build instead.
+#' @export
+run_page_gates <- function(paths = pipeline_paths(), ...) {
+template_path <- paths$page_html
+chart_dir <- paths$charts_dir
+html <- readChar(template_path, file.info(template_path)$size, useBytes = TRUE)
+stopifnot("built page read as empty" = nzchar(html))
+chart_notes <- splice_chart_notes(paths)
+
+# ---- Step 8: refuse to publish a page containing a stacked card set -------
+# #35 / the cards-are-tabsets house rule. assert_no_stacked_cards()
+# (R/artifact_tabsets.R) was built and tested but never actually wired into
+# this pipeline (roborev #10074) -- it caught nothing until this call was
+# added. Runs against the file just written, not the in-memory `html`, so it
+# checks exactly what a fresh regeneration actually produced.
+assert_no_stacked_cards(template_path)
+message("Post-render gate passed: no un-tabset-wrapped card stacks found.")
+
+# ---- Step 9: refuse to publish a page that cites the private issue tracker --
+# the issue log is the maintainer's private tracker. The dashboard is one public
+# page, so it must carry no issue tags, no links into the Issues Log artifact,
+# and no mention of the tracker's file name. tests/testthat/test-public_artifact.R
+# checks the same patterns on the committed template.
+# The tracker patterns have one home, changelog_scan_patterns(), shared with the changelog scan.
+tracker_refs <- c("ISSUES\\.md", strsplit(changelog_scan_patterns()[["tracker"]], "|", fixed = TRUE)[[1]])
+tracker_hits <- vapply(tracker_refs, function(p) {
+  length(gregexpr(p, html, perl = TRUE)[[1]][gregexpr(p, html, perl = TRUE)[[1]] > 0])
+}, integer(1))
+if (any(tracker_hits > 0L)) {
+  stop(sprintf(
+    "Refusing to publish: page still cites the private issue tracker (%s).",
+    paste(sprintf("%s x%d", tracker_refs[tracker_hits > 0L], tracker_hits[tracker_hits > 0L]), collapse = "; ")
+  ))
+}
+message("Public-page gate passed: no issue-tracker references found.")
+
+# ---- Step 10: refuse to publish hand-typed, data-dependent numbers --------
+# #144. Every count, "N of M", "n = N", percentage, speed or
+# "about N" in the page's text, alt/title attributes or script strings must
+# be a data-fact placeholder (filled above), inside a generated table/blurb,
+# or inside an element marked data-fixed="<reason>" (a note from a dated
+# check, or a design constant of the page). Anything else was typed in by
+# hand and will go stale -- the "9 sessions" / "0 of 42 charts" failure.
+generated_ids <- unname(c(TABLE_INJECTIONS, STAT_INJECTIONS))
+# The footer notes are computed from the data too (chart_notes.json).
+generated_ids <- c(generated_ids, sprintf("notes_%s", names(chart_notes)))
+# The three Mermaid maps are derived from the (generated) diagram source in
+# Steps 6-7a, so their strings are generated too (#146).
+hand_typed <- find_hand_typed_numbers(html, generated_ids = generated_ids,
+  generated_vars = c("MERMAID_TIPS", "MERMAID_LABEL_TO_ID", "MERMAID_LINKS", "MERMAID_CODE", "SPEED_CLEARANCE_META",
+                     "RALLY_VALUE_META", "TABLE_DEFS", "DISPLAY_PRECISION"))
+if (nrow(hand_typed) > 0L) {
+  stop(sprintf(
+    "Refusing to publish: %d hand-typed number(s) in the page. Make each a <span data-fact=\"key\"> computed in R/pipeline_charts.R, or mark genuinely fixed values data-fixed=\"<reason>\":\n%s",
+    nrow(hand_typed),
+    paste(sprintf("  [%s] %s  <-  ...%s...", hand_typed$where, hand_typed$match, hand_typed$context), collapse = "\n")
+  ))
+}
+message("Hand-typed-number gate passed: every data-dependent number in the page is computed.")
+
+# ---- Step 11: no chart subtitle repeats the question printed beside it ----
+# #148: a repeated question only costs plot height.
+subs_path <- file.path(chart_dir, "chart_subtitles.json")
+if (!file.exists(subs_path)) stop("Missing chart subtitles (run make_artifact_charts.R first): ", subs_path)
+repeated <- find_repeated_subtitles(html, jsonlite::read_json(subs_path))
+if (length(repeated) > 0L) {
+  stop("Refusing to publish: chart subtitle repeats the question already on the page for: ",
+       paste(repeated, collapse = ", "), ". Drop the subtitle (labs(subtitle = NULL)) or reword the page text.")
+}
+message("Repeated-subtitle gate passed.")
+
+# ---- Step 12: no spurious accuracy (owner 2026-11-25, #184) ------------
+# Every number shown with a unit (%, pts, km/h, strokes, strokes/min, km, m, s) has at most
+# the decimals display_precision() gives that unit, in the page text, the table cells and the
+# pop-ups. A formatter that ignores the table fails here, not in a reviewer's eye.
+too_precise <- display_precision_violations(html)
+if (nrow(too_precise) > 0L) {
+  shown <- seq_len(min(25L, nrow(too_precise)))
+  stop(sprintf(
+    "Refusing to publish: %d number(s) show more decimals than display_precision() allows (R/display_precision.R). First %d, one per line:%s",
+    nrow(too_precise), length(shown),
+    paste0("\n", paste(sprintf("  %s (%d dp, %d allowed) <- ...%s...", too_precise$match, too_precise$decimals,
+                  too_precise$allowed, too_precise$context)[shown], collapse = "\n"))))
+}
+message("Display-precision gate passed: no number shows more decimals than its unit allows.")
+
+# ---- Step 13: the page shows no venue and no play calendar (owner 2026-12-25) ----------
+# The venue's one home is the `location` column of the matches table (R/page_privacy.R); the Calendar
+# and Weather tabs are gone and their names may not come back. A database with no venue to read stops the
+# build: a gate with no home to read must not pass. The terms are never printed (the log is not private).
+page_privacy_gate(html, paths$database)
+message("Public-page gate passed: no venue and no Calendar or Weather tab.")
+
+# ---- Step 14: no time of day on the page or in the published data (owner 2026-12-25) ----------
+# A start time on every session is a "when I play" pattern, so the page shows session dates only (R/page_privacy.R,
+# R/session_time.R). The page's data and script may not name a time-of-day field, and no published CSV or JSON may have a
+# column that could carry one. Only file and column names are printed, never a value.
+page_time_gate(html, published_time_gate_files(chart_dir))
+message("Public-page gate passed: no time of day in the page's data or the published data files.")
+# By value too: a clock-shaped value in a table cell, the page's text, its script data or the text of a chart SVG, decided by context
+# (R/page_time_values.R). The code copies and the Stroke page run the same check where they are written.
+page_time_value_gate(html, page_svg_files(paths))
+message("Public-page gate passed: no clock-shaped time of day in the page's text or the chart SVGs.")
+
+# ---- Step 15: the page links to what was uploaded, not to an earlier upload of the file ----------------
+# The gates above read the local files; the page links to uploads. A page rebuilt before its changed files were uploaded
+# would pass them all and still serve the old files (R/pipeline_assets.R, page_upload_gate()).
+page_upload_gate(html, paths)
+message("Upload gate passed: every asset the page links to was uploaded as it is now.")
+
+data.frame(
+  gate = c("no stacked card sets", "no private tracker references", "no hand-typed numbers",
+           "no repeated subtitles", "display precision", "no venue, no play calendar", "no time of day", "no clock time in text", "uploads current"),
+  status = "PASS"
+)
+}

@@ -1,0 +1,961 @@
+"layer","window","window_label","exercise_label","percentile","latest_q","ref_q","diff","lo","hi","n_latest","n_ref","session_label","match_id","rally_key","speed_kmh"
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.1,66.9487,71.1491,-4.20039,-7.51564,-0.997793,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.2,72.4205,73.4505,-1.02998,-5.02196,1.38484,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.3,76.0254,76.4438,-0.418429,-3.70189,2.31826,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.4,79.4372,78.9866,0.450616,-2.7045,2.80026,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.5,81.1109,80.4672,0.643738,-1.53089,3.05775,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.6,83.0422,82.7203,0.321869,-1.12815,2.83325,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.7,85.2952,84.4584,0.836859,-2.15652,2.94792,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.8,88.0311,87.6449,0.386243,-1.44841,2.57495,185,168,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Forehand cross-court",0.9,91.2498,89.8497,1.40013,-0.804672,3.39733,185,168,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.1,66.9487,67.9465,-0.997793,-4.73147,2.07605,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.2,72.4205,71.2939,1.12654,-2.47919,3.73448,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.3,76.0254,73.9011,2.12433,-1.67412,4.97328,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.4,79.4372,76.2829,3.15431,-0.321869,4.82803,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.5,81.1109,78.3751,2.73588,0.722193,5.1499,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.6,83.0422,80.1453,2.89682,0.643738,4.98977,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.7,85.2952,82.2375,3.05775,0.320259,5.1499,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.8,88.0311,84.4906,3.54056,0.965606,5.31084,185,375,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Forehand cross-court",0.9,91.2498,88.4495,2.80026,0.964802,4.95758,185,375,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.1,66.9487,68.719,-1.77028,-5.61701,1.54577,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.2,72.4205,72.2595,0.160934,-4.02336,2.51219,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.3,76.0254,75.961,0.0643738,-3.04206,3.21869,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.4,79.4372,78.0532,1.38404,-2.12755,3.54056,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.5,81.1109,79.9844,1.12654,-1.12654,3.54056,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.6,83.0422,82.3984,0.643738,-1.25609,2.99499,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.7,85.2952,84.3296,0.965606,-1.44841,3.09155,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.8,88.0311,87.323,0.708111,-1.32127,2.89682,185,748,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Forehand cross-court",0.9,91.2498,90.6061,0.643738,-1.51319,2.76807,185,748,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.1,66.9487,63.4082,3.54056,-0.161739,7.08111,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.2,72.4205,71.4549,0.965606,-2.44942,3.54056,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.3,76.0254,76.122,-0.0965606,-3.21869,2.57495,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.4,79.4372,79.3407,0.0965606,-3.37962,1.93121,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.5,81.1109,81.9156,-0.804672,-2.33556,1.44841,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.6,83.0422,84.3296,-1.28748,-2.73588,0.643738,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.7,85.2952,86.5827,-1.28748,-3.7027,0.516197,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.8,88.0311,89.3186,-1.28748,-2.89682,-0.160934,185,3732,,,,
+"plot","All earlier","All earlier (21 sessions)","Forehand cross-court",0.9,91.2498,93.0201,-1.77028,-3.86243,-0.0321869,185,3732,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.1,66.305,66.144,0.160934,-4.89442,6.56653,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.2,72.2595,70.0065,2.25308,-1.32127,5.15151,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.3,74.6897,72.0986,2.59104,0.0156911,5.8902,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.4,77.8922,74.9954,2.89682,0.0965606,5.82743,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.5,80.6281,76.6048,4.02336,1.12654,5.87612,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.6,82.0444,78.536,3.50837,1.77028,6.72786,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.7,84.9734,80.6281,4.34523,1.91391,6.75924,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.8,87.1621,82.8812,4.28086,2.21929,6.53474,188,191,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Backhand cross-court",0.9,89.8014,86.0999,3.70149,2.25308,6.132,188,191,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.1,66.305,65.5325,0.772485,-3.37962,6.51985,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.2,72.2595,70.0065,2.25308,-1.60934,5.11852,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.3,74.6897,72.4205,2.26918,-0.160934,5.56913,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.4,77.8922,75.1564,2.73588,0.127943,5.47177,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.5,80.6281,76.4438,4.18429,1.44841,5.71518,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.6,82.0444,78.1497,3.89461,1.93121,7.24205,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.7,84.9734,80.4672,4.50616,1.9634,6.71177,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.8,87.1621,82.849,4.31304,2.4454,6.37381,188,357,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Backhand cross-court",0.9,89.8014,86.3252,3.47618,1.83385,5.95457,188,357,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.1,66.305,64.6634,1.64153,-2.83365,6.92018,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.2,72.2595,69.1696,3.08994,-0.643738,5.69788,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.3,74.6897,71.8089,2.88073,0.965606,6.03705,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.4,77.8922,73.8689,4.02336,1.28748,6.50416,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.5,80.6281,75.8001,4.82803,2.25308,6.59831,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.6,82.0444,77.2485,4.79585,3.12052,7.88739,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.7,84.9734,79.6625,5.31084,3.05775,7.72485,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.8,87.1621,82.2375,4.92459,3.02476,6.98536,188,695,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Backhand cross-court",0.9,89.8014,85.6171,4.18429,2.63892,6.61481,188,695,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.1,66.305,60.6723,5.6327,1.33535,10.4772,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.2,72.2595,66.9487,5.31084,1.80247,7.53173,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.3,74.6897,71.133,3.55665,1.77028,6.75924,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.4,77.8922,73.708,4.18429,1.77028,6.8888,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.5,80.6281,76.2829,4.34523,1.93121,5.95457,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.6,82.0444,78.3751,3.6693,2.09134,6.56693,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.7,84.9734,81.2719,3.70149,1.44841,5.45568,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.8,87.1621,84.0078,3.15431,1.28748,4.6671,188,3295,,,,
+"plot","All earlier","All earlier (21 sessions)","Backhand cross-court",0.9,89.8014,87.9667,1.83465,0.353251,4.1686,188,3295,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.1,30.7385,34.9228,-4.18429,-5.6327,1.44841,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.2,36.2102,40.3945,-4.18429,-24.2383,1.28748,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.3,61.2677,63.5691,-2.30136,-28.6343,7.66531,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.4,73.0964,71.7767,1.31966,-4.86022,6.60072,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.5,78.2141,76.122,2.09215,-3.54257,7.24205,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.6,83.4928,80.4672,3.02557,-3.37962,6.95398,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.7,87.5805,83.525,4.05555,-1.77028,8.5939,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.8,92.7626,87.8702,4.89241,-2.86463,10.2386,164,161,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — early",0.9,101.131,93.5029,7.62829,-1.72441,13.4255,164,161,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.1,30.7385,34.9228,-4.18429,-7.4404,1.28748,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.2,36.2102,55.0396,-18.8293,-25.6224,-1.44841,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.3,61.2677,66.8682,-5.60052,-29.451,6.00366,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.4,73.0964,72.9033,0.193121,-5.92319,5.18531,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.5,78.2141,77.329,0.885139,-4.34523,5.79565,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.6,83.4928,80.95,2.54276,-3.28387,6.50175,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.7,87.5805,83.364,4.21648,-1.12855,8.53033,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.8,92.7626,87.7092,5.05334,-1.28748,9.49754,164,286,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — early",0.9,101.131,92.4568,8.67436,0.753575,13.6818,164,286,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.1,30.7385,34.9228,-4.18429,-5.47177,1.44841,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.2,36.2102,52.3359,-16.1256,-23.6574,-1.44841,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.3,61.2677,66.5303,-5.26255,-28.0038,4.84775,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.4,73.0964,72.0986,0.997793,-5.15392,5.4074,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.5,78.2141,75.6392,2.57495,-2.73588,7.24205,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.6,83.4928,79.6625,3.83024,-1.67613,7.17767,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.7,87.5805,82.7203,4.86022,0.317845,9.17407,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.8,92.7626,86.808,5.95457,-0.0354056,10.4615,164,579,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — early",0.9,101.131,91.8935,9.23763,1.64113,14.0504,164,579,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.1,30.7385,34.9228,-4.18429,-5.47177,1.28748,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.2,36.2102,46.0594,-9.84919,-17.1886,-4.01934,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.3,61.2677,63.2472,-1.97949,-25.1058,7.05375,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.4,73.0964,69.0409,4.05555,-1.41703,7.78922,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.5,78.2141,73.3861,4.82803,-0.321869,9.65606,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.6,83.4928,77.0876,6.40519,1.06136,9.81861,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.7,87.5805,80.4672,7.1133,2.28446,11.5873,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.8,92.7626,84.3296,8.43296,2.47678,12.0701,164,3298,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — early",0.9,101.131,90.1233,11.0079,3.8584,15.6589,164,3298,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.1,34.9228,32.0259,2.89682,-1.58078,8.36859,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.2,55.8442,40.1049,15.7394,-14.7738,27.6888,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.3,68.3167,66.5303,1.78637,-2.41402,9.5768,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.4,73.8689,71.6158,2.25308,-2.60794,7.11571,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.5,77.5704,75.4782,2.09215,-2.09215,6.35892,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.6,80.6281,80.0488,0.579364,-3.86403,5.95457,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.7,83.2031,84.9412,-1.73809,-5.15071,3.54096,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.8,87.2264,88.2564,-1.02998,-4.08773,3.21869,166,165,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Net volley — late",0.9,93.181,92.0545,1.12654,-3.70551,5.34383,166,165,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.1,34.9228,33.4744,1.44841,-2.89682,7.21348,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.2,55.8442,60.9298,-5.08553,-21.7591,12.2769,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.3,68.3167,67.7534,0.56327,-2.41402,5.69949,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.4,73.8689,72.517,1.35185,-3.12454,5.63351,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.5,77.5704,76.4438,1.12654,-1.93121,4.34523,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.6,80.6281,80.1453,0.482803,-2.99499,3.54056,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.7,83.2031,84.6998,-1.49669,-4.12073,2.83405,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.8,87.2264,88.2564,-1.02998,-3.76828,2.57495,166,340,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Net volley — late",0.9,93.181,92.6017,0.579364,-3.4448,3.65361,166,340,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.1,34.9228,34.9228,0,-4.18429,5.18651,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.2,55.8442,61.1551,-5.31084,-21.57,6.27805,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.3,68.3167,67.5924,0.724205,-1.93121,5.68098,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.4,73.8689,72.4205,1.44841,-2.57495,5.31164,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.5,77.5704,75.8001,1.77028,-1.28748,4.18429,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.6,80.6281,79.5016,1.12654,-1.77028,3.70149,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.7,83.2031,83.2675,-0.0643738,-2.54276,3.67011,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.8,87.2264,87.0655,0.160934,-2.41723,4.02336,166,593,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Net volley — late",0.9,93.181,91.7326,1.44841,-2.38183,4.47478,166,593,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.1,34.9228,36.2102,-1.28748,-3.17041,4.18429,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.2,55.8442,51.8209,4.02336,-11.7506,16.0621,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.3,68.3167,63.1828,5.13381,2.99338,9.97793,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.4,73.8689,68.3971,5.47177,1.76947,9.20625,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.5,77.5704,72.4205,5.1499,2.09215,7.72485,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.6,80.6281,75.961,4.6671,2.57495,7.30723,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.7,83.2031,79.5016,3.70149,1.60934,7.27464,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.8,87.2264,83.6859,3.54056,1.67291,7.08192,166,2913,,,,
+"plot","All earlier","All earlier (21 sessions)","Net volley — late",0.9,93.181,88.9645,4.21648,0.932615,7.08111,166,2913,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.1,45.2226,43.1304,2.09215,-0.321869,44.2248,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.2,46.8319,44.2248,2.60714,0.450616,42.745,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.3,48.6022,46.3491,2.25308,0.963595,41.0383,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.4,50.3403,47.6366,2.7037,-0.51499,39.4289,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.5,51.3381,48.5217,2.81635,-0.0804672,38.4633,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.6,52.3037,49.8253,2.47839,0.193121,37.4977,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.7,53.2693,50.5334,2.73588,-0.128748,36.8379,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.8,54.2027,51.8209,2.38183,-1.06217,36.3068,77,102,,,,
+"plot","Previous 1","Previous 1 (8 Dec)","Mini-tennis",0.9,56.4558,53.5912,2.86463,-24.6552,33.6353,77,102,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.1,45.2226,41.1992,4.02336,1.12654,47.3791,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.2,46.8319,43.4523,3.37962,0.482803,44.2296,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.3,48.6022,45.7054,2.89682,0.160934,42.1648,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.4,50.3403,46.8319,3.50837,-0.450616,40.6536,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.5,51.3381,47.9585,3.37962,-0.482803,39.1071,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.6,52.3037,48.9241,3.37962,0,38.3024,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.7,53.2693,50.3725,2.89682,-0.965606,36.9344,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.8,54.2027,51.8209,2.38183,-26.9082,35.729,77,195,,,,
+"plot","Previous 2","Previous 2 (1 Dec-8 Dec)","Mini-tennis",0.9,56.4558,53.7521,2.7037,-29.3227,33.2338,77,195,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.1,45.2226,41.8751,3.34744,1.94731,46.5104,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.2,46.8319,44.096,2.73588,1.28748,43.4523,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.3,48.6022,45.8341,2.76807,1.47979,41.1992,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.4,50.3403,47.1538,3.1865,1.89903,39.9117,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.5,51.3381,48.2803,3.05775,1.68981,38.8657,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.6,52.3037,49.5678,2.73588,1.44841,37.8196,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.7,53.2693,50.5656,2.7037,0.80427,36.5321,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.8,54.2027,52.4646,1.73809,-0.0321869,34.9228,77,367,,,,
+"plot","Previous 4","Previous 4 (17 Nov-8 Dec)","Mini-tennis",0.9,56.4558,54.8786,1.57716,-1.64153,32.8149,77,367,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.1,45.2226,41.1992,4.02336,3.02476,46.0272,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.2,46.8319,44.096,2.73588,2.09215,43.1304,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.3,48.6022,45.8663,2.73588,2.09215,41.1992,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.4,50.3403,47.1538,3.1865,2.38183,40.0727,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.5,51.3381,48.6022,2.73588,2.09215,38.7852,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.6,52.3037,50.0506,2.25308,1.60934,37.3368,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.7,53.2693,51.499,1.77028,0.965606,36.0493,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.8,54.2027,53.2693,0.93342,0,34.1181,77,1691,,,,
+"plot","All earlier","All earlier (21 sessions)","Mini-tennis",0.9,56.4558,55.8442,0.611551,-0.531084,31.7041,77,1691,,,,
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_1",86.7436
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",49.4069
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",46.8319
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.3381
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",49.085
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",50.5334
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",55.8442
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.1084
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.3037
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.7521
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.3381
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",58.2583
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",57.6145
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.3037
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",48.6022
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",54.2349
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",49.5678
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",45.3835
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",49.2459
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",48.1194
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",49.5678
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",40.7164
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",48.6022
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.1771
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",46.671
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",42.3257
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",50.2115
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.9474
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",54.3958
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.0162
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",48.6022
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",49.7287
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",46.3491
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.6255
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",54.5568
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",55.5224
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",56.6489
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.3381
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.1084
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.5912
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",46.8319
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",44.9007
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",60.6723
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",46.671
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",47.3147
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",44.096
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",45.5444
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",42.6476
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.3037
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",47.9585
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",47.7975
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",56.6489
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.7521
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.2693
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",54.074
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.3381
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",54.3958
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.913
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",54.2349
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.3381
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",40.7164
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",56.327
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",45.2226
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.499
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",50.6943
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.8209
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.2693
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",53.4302
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",40.2336
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.6599
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",46.1882
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",45.2226
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",60.1895
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",57.1317
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.1427
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",52.3037
+"layer_latest_strokes","Latest","Latest (15 Dec)","Mini-tennis",,,,,,,,,"15 Dec",6358853,"6358853_2",51.8209
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",75.4782
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",93.342
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",100.906
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",74.6736
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",90.6061
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",76.6048
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",89.8014
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",101.711
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",85.939
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",85.1343
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",89.4795
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",27.8417
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",95.9169
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",93.5029
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",95.9169
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",96.0778
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",83.364
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",92.6982
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",127.782
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",72.5814
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",108.148
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",68.2362
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",105.573
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_4",61.9597
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",75.3173
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",73.2252
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",65.9831
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",76.122
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_5",73.0642
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",86.0999
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",78.8579
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",27.8417
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",97.8481
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",97.3653
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",86.0999
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",88.9967
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",63.5691
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",27.8417
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",75.4782
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",79.9844
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",71.9377
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",86.4218
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",94.4685
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",37.6586
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",86.5827
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",89.1577
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",80.3063
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",87.5483
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",73.3861
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",85.939
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",90.1233
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_6",66.7878
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",83.8468
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",69.0409
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",61.316
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",88.353
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",69.2018
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_7",61.9597
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",83.6859
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",80.95
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",77.8922
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",102.193
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",37.6586
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",84.8124
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",103.159
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",68.2362
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_8",87.8702
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",78.536
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",72.9033
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",101.228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",93.0201
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",103.803
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",111.206
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",86.7436
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",79.1797
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_9",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",117.482
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",69.3627
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",79.6625
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",95.595
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_10",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",92.0545
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",104.929
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",111.688
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",111.045
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",100.262
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",85.1343
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",79.0188
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",82.2375
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",111.849
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",75.8001
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_11",93.5029
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",69.3627
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",86.4218
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",70.9721
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",58.0973
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_12",60.8332
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",83.525
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",92.8591
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",36.2102
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",75.1564
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",104.446
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",106.539
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",74.3517
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",77.2485
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_13",85.1343
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",91.5717
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",88.9967
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",47.9585
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",116.517
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",84.4906
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",95.595
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — early",,,,,,,,,"15 Dec",6358853,"6358853_14",94.9513
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",96.3997
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",57.6145
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",78.2141
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",83.2031
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",85.4562
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",70.8111
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",73.547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",75.3173
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",68.0753
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",76.7657
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",56.488
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",66.6268
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",91.0889
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",93.5029
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_15",58.2583
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",86.4218
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.4672
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",78.2141
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.3063
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",81.9156
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",64.5347
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",84.4906
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",66.144
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",72.4205
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",93.8248
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",86.9046
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",84.9734
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",75.4782
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",81.1109
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",63.5691
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.4672
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",73.8689
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",95.1122
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",55.0396
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",85.6171
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",70.4893
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",76.2829
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",77.0876
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",87.2264
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",82.0765
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",87.5483
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",83.2031
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",79.1797
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",72.4205
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",87.8702
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.6281
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.7891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",88.0311
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",77.5704
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",85.1343
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",86.4218
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",74.9954
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.3063
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",65.5003
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",76.2829
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",69.5237
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",93.9857
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",78.6969
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",80.4672
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",77.8922
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",82.2375
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",76.6048
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",82.2375
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",84.6515
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",88.0311
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",105.895
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",92.6982
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_16",72.4205
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",79.3407
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",82.7203
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",84.6515
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",70.4893
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",85.778
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",89.6405
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",66.144
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",84.6515
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",85.4562
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",85.2952
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",85.4562
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",73.3861
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",84.9734
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",90.9279
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",83.525
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",85.2952
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",88.6749
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",75.8001
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",93.342
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",78.8579
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",89.6405
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",83.6859
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_17",78.536
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_18",81.5937
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_18",65.0175
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_18",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_18",81.2719
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_18",63.73
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_19",82.2375
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_19",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_19",68.719
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_19",51.1771
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",88.8358
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",91.0889
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",75.3173
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",82.3984
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",90.4451
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",84.4906
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",71.7767
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",83.525
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",67.4315
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",71.6158
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",93.6638
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",92.6982
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",67.5924
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",81.5937
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",92.0545
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_20",63.2472
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",85.778
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",74.5126
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",91.2498
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",75.1564
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",101.389
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",91.2498
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",68.3971
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",79.8235
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",88.353
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",92.3763
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",63.73
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",65.8222
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",80.7891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",81.9156
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",85.6171
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",91.4107
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",86.2608
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",67.7534
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",84.1687
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",75.1564
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",80.1453
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",71.4549
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_21",59.8676
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",74.0298
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",57.6145
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",80.7891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",88.0311
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",90.1233
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_22",87.2264
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",87.0655
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",88.6749
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",83.364
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",78.0532
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",78.6969
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",88.8358
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",93.8248
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",69.3627
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",84.1687
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",70.4893
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_23",94.6294
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",78.2141
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",70.6502
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",95.4341
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",73.3861
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",77.8922
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",72.5814
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",80.95
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",71.4549
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",72.7423
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",98.3309
+"layer_latest_strokes","Latest","Latest (15 Dec)","Forehand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_24",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",66.9487
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",52.6255
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",73.2252
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",74.3517
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",59.3848
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",67.7534
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",71.7767
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",66.305
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",77.8922
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",81.9156
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",73.2252
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",62.7644
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",83.364
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",91.0889
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",78.6969
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",69.3627
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",75.6392
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",72.9033
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",84.9734
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",56.8098
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",62.2816
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",78.8579
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",85.778
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_25",91.0889
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",77.5704
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",76.2829
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",80.7891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",86.5827
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",73.547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",89.1577
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_26",62.9254
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_27",74.6736
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",75.1564
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",66.305
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",78.8579
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",63.891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",74.3517
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",83.364
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",61.6379
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_28",90.9279
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_29",80.95
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_30",75.8001
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_30",67.9143
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_30",56.9708
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_31",71.7767
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_31",69.3627
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_31",74.8345
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",78.536
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",71.133
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",76.2829
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",79.1797
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",76.122
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",88.8358
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",71.2939
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",91.7326
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",78.3751
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_32",80.6281
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_33",72.7423
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_33",72.9033
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_34",72.0986
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_34",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_34",83.364
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_34",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_34",74.6736
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_35",81.1109
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_35",74.3517
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_35",88.6749
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_35",92.6982
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_35",88.6749
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_36",83.2031
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_36",77.2485
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_36",79.0188
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_36",89.8014
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_36",76.2829
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_36",97.8481
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",88.9967
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",84.6515
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",87.7092
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",87.0655
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",88.0311
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",37.6586
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",73.708
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_37",85.4562
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_38",78.2141
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_38",73.547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_38",87.2264
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_38",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_38",72.2595
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_38",98.17
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_39",79.1797
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_39",77.8922
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_40",70.3283
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_40",80.7891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_40",85.2952
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_41",68.5581
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_41",87.8702
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_41",95.756
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_41",62.7644
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_41",91.8935
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_41",73.0642
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",75.4782
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",85.939
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",84.6515
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",87.0655
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",76.2829
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",90.9279
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",85.778
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_42",89.8014
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_43",93.5029
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_43",91.5717
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_43",93.6638
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_43",84.9734
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_43",86.9046
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_43",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",33.1525
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",85.939
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",81.2719
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",92.0545
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",83.8468
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",69.5237
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",89.4795
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_44",81.4328
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_45",77.5704
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_45",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_46",73.8689
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_46",85.2952
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_46",93.5029
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_46",84.1687
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_46",88.353
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_46",102.676
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_47",81.4328
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_47",91.5717
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_47",83.525
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_48",79.0188
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_48",80.95
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_48",86.7436
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_48",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_48",77.8922
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_49",80.4672
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_49",82.7203
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_49",67.2706
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_49",93.9857
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_49",81.9156
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_50",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_50",80.6281
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_50",85.4562
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_50",72.5814
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",84.8124
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",62.7644
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",63.5691
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",81.4328
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",78.0532
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",86.4218
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",86.4218
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",84.1687
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",78.3751
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",84.8124
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_51",49.5678
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",69.0409
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",78.0532
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",72.2595
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",89.6405
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",77.0876
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",84.0078
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",80.6281
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_52",58.4192
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_53",81.1109
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_53",85.1343
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_53",73.547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_53",88.6749
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_54",71.133
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_54",68.0753
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_54",83.2031
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_54",86.5827
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_54",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_54",85.778
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_55",74.3517
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_55",88.1921
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_55",76.122
+"layer_latest_strokes","Latest","Latest (15 Dec)","Backhand cross-court",,,,,,,,,"15 Dec",6358853,"6358853_55",80.95
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_56",87.8702
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_56",74.1908
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_56",86.2608
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",92.3763
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",56.327
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",87.2264
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",67.2706
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",79.9844
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",68.2362
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",77.0876
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",77.4094
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",87.8702
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_57",54.074
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",70.6502
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",79.6625
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",74.8345
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",66.9487
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",37.6586
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",65.3394
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",86.0999
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",73.547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_58",79.3407
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",73.547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",67.5924
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",68.3971
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",68.2362
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",73.8689
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",79.1797
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",87.0655
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",81.4328
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",55.8442
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",76.6048
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_59",59.7067
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",69.5237
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",76.4438
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",76.9266
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",30.7385
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",72.7423
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",70.3283
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",83.2031
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",84.3296
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",82.0765
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_60",90.6061
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",84.6515
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",27.8417
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",102.676
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",98.17
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",78.3751
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",80.6281
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",86.9046
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",78.8579
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_61",62.4425
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_62",57.4536
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_63",82.8812
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_63",85.6171
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_63",63.73
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_63",42.1648
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",89.6405
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",73.2252
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",92.8591
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",79.3407
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_64",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_65",80.6281
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_66",77.4094
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_66",70.0065
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_66",55.0396
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_66",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_66",79.9844
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_66",27.8417
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",86.9046
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",76.122
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",70.0065
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",96.3997
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",74.0298
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_67",54.7177
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_68",94.1466
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_68",71.133
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_68",67.2706
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_68",84.4906
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",81.4328
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",67.9143
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",59.7067
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",32.0259
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",92.0545
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",23.8183
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",89.9623
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",80.7891
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",29.2901
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",79.5016
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",89.6405
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_69",85.939
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_70",93.8248
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_70",95.1122
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_70",80.95
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_70",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_70",72.5814
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_70",93.5029
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_71",75.4782
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_71",82.3984
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_72",86.9046
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_73",98.8137
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_73",88.5139
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_73",81.7547
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_73",77.4094
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_74",87.2264
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_74",78.3751
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_75",67.2706
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_75",40.3945
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_75",80.3063
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_75",27.8417
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_75",77.7313
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_75",100.423
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_76",99.4575
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_76",78.6969
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_77",97.3653
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_77",71.6158
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_77",87.2264
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_77",69.5237
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_77",90.1233
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_78",101.55
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_78",74.0298
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_78",72.9033
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",95.756
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",84.4906
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",78.3751
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",75.961
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",34.9228
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",83.0422
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",76.9266
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",92.2154
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",90.6061
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",38.9461
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_79",95.595
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_80",96.3997
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_80",87.5483
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_80",33.4744
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_80",68.0753
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",78.8579
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",103.481
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",82.5593
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",92.3763
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",90.6061
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",94.1466
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",84.3296
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",83.2031
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",37.6586
+"layer_latest_strokes","Latest","Latest (15 Dec)","Net volley — late",,,,,,,,,"15 Dec",6358853,"6358853_81",69.0409

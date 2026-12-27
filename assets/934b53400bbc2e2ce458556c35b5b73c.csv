@@ -1,0 +1,4 @@
+"regime","threshold","p99_recent","p99_all","n_gaps_recent","john_p90_recent","max_rally_strokes","status"
+"forehand_cross_court",3.5,2.9128,2.9386,1421,29,60,"DRIFT"
+"backhand_cross_court",3.5,2.76392,2.9136,1314,13,60,"DRIFT"
+"net_volley",2,2.90068,3.08384,1849,13,25,"DRIFT"

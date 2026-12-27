@@ -1,0 +1,254 @@
+"layer","session_date","label","value","median_value","q25","q75","ci_lo","ci_hi","session_date_num"
+"plot",2026-06-08,"Forehand accuracy (%)",86,87.6,,,79.5448,90.6574,20612
+"plot",2026-06-29,"Forehand accuracy (%)",88.8,87.6,,,82.9186,92.7644,20633
+"plot",2026-07-06,"Forehand accuracy (%)",86.4,87.6,,,80.6172,90.716,20640
+"plot",2026-07-13,"Forehand accuracy (%)",87.4,87.6,,,81.5988,91.5001,20647
+"plot",2026-07-20,"Forehand accuracy (%)",88.4,87.6,,,83.6071,91.9911,20654
+"plot",2026-08-03,"Forehand accuracy (%)",84.1,87.6,,,77.0411,89.2301,20668
+"plot",2026-08-17,"Forehand accuracy (%)",86.6,87.6,,,80.5245,90.9715,20682
+"plot",2026-08-31,"Forehand accuracy (%)",81,87.6,,,74.2708,86.2658,20696
+"plot",2026-09-07,"Forehand accuracy (%)",87.7,87.6,,,82.0927,91.7418,20703
+"plot",2026-09-14,"Forehand accuracy (%)",82.1,87.6,,,75.2821,87.2799,20710
+"plot",2026-09-22,"Forehand accuracy (%)",85.8,87.6,,,79.4447,90.4363,20718
+"plot",2026-10-06,"Forehand accuracy (%)",89,87.6,,,83.5493,92.7323,20732
+"plot",2026-10-12,"Forehand accuracy (%)",91.4,87.6,,,86.2647,94.7062,20738
+"plot",2026-10-19,"Forehand accuracy (%)",85.6,87.6,,,80.0472,89.7629,20745
+"plot",2026-10-26,"Forehand accuracy (%)",88.7,87.6,,,83.6507,92.3688,20752
+"plot",2026-11-03,"Forehand accuracy (%)",89.2,87.6,,,84.019,92.8102,20760
+"plot",2026-11-10,"Forehand accuracy (%)",87.5,87.6,,,81.9419,91.5243,20767
+"plot",2026-11-17,"Forehand accuracy (%)",86.5,87.6,,,80.8979,90.5885,20774
+"plot",2026-11-24,"Forehand accuracy (%)",93.3,87.6,,,88.5873,96.1018,20781
+"plot",2026-12-01,"Forehand accuracy (%)",91.7,87.6,,,87.1827,94.7839,20788
+"plot",2026-12-08,"Forehand accuracy (%)",89.7,87.6,,,84.3282,93.3943,20795
+"plot",2026-12-15,"Forehand accuracy (%)",95.7,87.6,,,91.7003,97.7928,20802
+"plot",2026-06-08,"Backhand accuracy (%)",84.5,84.75,,,78.3647,89.1112,20612
+"plot",2026-06-29,"Backhand accuracy (%)",84,84.75,,,78.1341,88.5877,20633
+"plot",2026-07-06,"Backhand accuracy (%)",100,84.75,,,43.8503,100,20640
+"plot",2026-07-13,"Backhand accuracy (%)",83.7,84.75,,,76.991,88.6804,20647
+"plot",2026-07-20,"Backhand accuracy (%)",87.8,84.75,,,82.0562,91.8741,20654
+"plot",2026-08-03,"Backhand accuracy (%)",88,84.75,,,81.8292,92.2731,20668
+"plot",2026-08-17,"Backhand accuracy (%)",78,84.75,,,70.23,84.2453,20682
+"plot",2026-08-31,"Backhand accuracy (%)",82,84.75,,,75.5541,87.0023,20696
+"plot",2026-09-07,"Backhand accuracy (%)",78.9,84.75,,,71.2559,85.0136,20703
+"plot",2026-09-14,"Backhand accuracy (%)",85.6,84.75,,,79.5067,90.1485,20710
+"plot",2026-09-22,"Backhand accuracy (%)",79.1,84.75,,,72.7638,84.3516,20718
+"plot",2026-10-06,"Backhand accuracy (%)",84.7,84.75,,,78.6,89.2376,20732
+"plot",2026-10-12,"Backhand accuracy (%)",82.5,84.75,,,75.4649,87.8687,20738
+"plot",2026-10-19,"Backhand accuracy (%)",86,84.75,,,79.6949,90.5607,20745
+"plot",2026-10-26,"Backhand accuracy (%)",88.3,84.75,,,83.0075,92.052,20752
+"plot",2026-11-03,"Backhand accuracy (%)",88.3,84.75,,,82.512,92.4094,20760
+"plot",2026-11-10,"Backhand accuracy (%)",84.8,84.75,,,77.8549,89.8263,20767
+"plot",2026-11-17,"Backhand accuracy (%)",82.3,84.75,,,76.1082,87.1893,20774
+"plot",2026-11-24,"Backhand accuracy (%)",91.9,84.75,,,86.596,95.1904,20781
+"plot",2026-12-01,"Backhand accuracy (%)",92.8,84.75,,,87.8613,95.842,20788
+"plot",2026-12-08,"Backhand accuracy (%)",90.2,84.75,,,85.0676,93.7222,20795
+"plot",2026-12-15,"Backhand accuracy (%)",84.6,84.75,,,78.7243,89.0399,20802
+"plot",2026-06-08,"Forehand share (%)",51.7615,57.3253,,,,,20612
+"plot",2026-06-29,"Forehand share (%)",49.4186,57.3253,,,,,20633
+"plot",2026-07-06,"Forehand share (%)",73.9777,57.3253,,,,,20640
+"plot",2026-07-13,"Forehand share (%)",52.4207,57.3253,,,,,20647
+"plot",2026-07-20,"Forehand share (%)",57.6687,57.3253,,,,,20654
+"plot",2026-08-03,"Forehand share (%)",57.6862,57.3253,,,,,20668
+"plot",2026-08-17,"Forehand share (%)",63.5634,57.3253,,,,,20682
+"plot",2026-08-31,"Forehand share (%)",54.5312,57.3253,,,,,20696
+"plot",2026-09-07,"Forehand share (%)",62.0521,57.3253,,,,,20703
+"plot",2026-09-14,"Forehand share (%)",58.9706,57.3253,,,,,20710
+"plot",2026-09-22,"Forehand share (%)",57.4879,57.3253,,,,,20718
+"plot",2026-10-06,"Forehand share (%)",57.5,57.3253,,,,,20732
+"plot",2026-10-12,"Forehand share (%)",53.2407,57.3253,,,,,20738
+"plot",2026-10-19,"Forehand share (%)",55.4201,57.3253,,,,,20745
+"plot",2026-10-26,"Forehand share (%)",50.7396,57.3253,,,,,20752
+"plot",2026-11-03,"Forehand share (%)",52.1994,57.3253,,,,,20760
+"plot",2026-11-10,"Forehand share (%)",57.3353,57.3253,,,,,20767
+"plot",2026-11-17,"Forehand share (%)",54.0862,57.3253,,,,,20774
+"plot",2026-11-24,"Forehand share (%)",57.3152,57.3253,,,,,20781
+"plot",2026-12-01,"Forehand share (%)",61.7318,57.3253,,,,,20788
+"plot",2026-12-08,"Forehand share (%)",53.7709,57.3253,,,,,20795
+"plot",2026-12-15,"Forehand share (%)",59.3705,57.3253,,,,,20802
+"plot",2026-06-08,"Forehand net clearance (m)",1.815,1.693,1.43346,2.13235,,,20612
+"plot",2026-06-29,"Forehand net clearance (m)",1.763,1.693,1.3736,2.12205,,,20633
+"plot",2026-07-06,"Forehand net clearance (m)",1.555,1.693,1.17972,1.82833,,,20640
+"plot",2026-07-13,"Forehand net clearance (m)",1.525,1.693,1.16239,1.91646,,,20647
+"plot",2026-07-20,"Forehand net clearance (m)",1.607,1.693,1.26171,2.05474,,,20654
+"plot",2026-08-03,"Forehand net clearance (m)",1.682,1.693,1.28457,2.14356,,,20668
+"plot",2026-08-17,"Forehand net clearance (m)",1.653,1.693,1.2376,2.05821,,,20682
+"plot",2026-08-31,"Forehand net clearance (m)",1.697,1.693,1.24041,2.1686,,,20696
+"plot",2026-09-07,"Forehand net clearance (m)",2.005,1.693,1.48728,2.7589,,,20703
+"plot",2026-09-14,"Forehand net clearance (m)",2.221,1.693,1.78851,3.26867,,,20710
+"plot",2026-09-22,"Forehand net clearance (m)",2.292,1.693,1.56485,3.16155,,,20718
+"plot",2026-10-06,"Forehand net clearance (m)",1.71,1.693,1.33282,2.07098,,,20732
+"plot",2026-10-12,"Forehand net clearance (m)",1.702,1.693,1.25196,1.98168,,,20738
+"plot",2026-10-19,"Forehand net clearance (m)",1.689,1.693,1.37015,2.00569,,,20745
+"plot",2026-10-26,"Forehand net clearance (m)",1.654,1.693,1.35275,2.13263,,,20752
+"plot",2026-11-03,"Forehand net clearance (m)",1.704,1.693,1.36054,2.07694,,,20760
+"plot",2026-11-10,"Forehand net clearance (m)",1.683,1.693,1.33145,2.13867,,,20767
+"plot",2026-11-17,"Forehand net clearance (m)",1.556,1.693,1.21819,1.91865,,,20774
+"plot",2026-11-24,"Forehand net clearance (m)",1.688,1.693,1.41738,2.09965,,,20781
+"plot",2026-12-01,"Forehand net clearance (m)",1.802,1.693,1.46768,2.26216,,,20788
+"plot",2026-12-08,"Forehand net clearance (m)",1.641,1.693,1.38121,2.06853,,,20795
+"plot",2026-12-15,"Forehand net clearance (m)",1.773,1.693,1.41129,2.08304,,,20802
+"plot",2026-06-08,"Backhand net clearance (m)",1.734,1.865,1.33583,2.10282,,,20612
+"plot",2026-06-29,"Backhand net clearance (m)",1.657,1.865,1.29609,2.07762,,,20633
+"plot",2026-07-06,"Backhand net clearance (m)",,1.865,,,,,20640
+"plot",2026-07-13,"Backhand net clearance (m)",1.669,1.865,1.27742,2.06897,,,20647
+"plot",2026-07-20,"Backhand net clearance (m)",2.131,1.865,1.54195,2.65124,,,20654
+"plot",2026-08-03,"Backhand net clearance (m)",1.88,1.865,1.50859,2.24671,,,20668
+"plot",2026-08-17,"Backhand net clearance (m)",1.957,1.865,1.57735,2.32419,,,20682
+"plot",2026-08-31,"Backhand net clearance (m)",1.905,1.865,1.42124,2.38235,,,20696
+"plot",2026-09-07,"Backhand net clearance (m)",2.204,1.865,1.68234,3.03394,,,20703
+"plot",2026-09-14,"Backhand net clearance (m)",1.968,1.865,1.52231,2.40941,,,20710
+"plot",2026-09-22,"Backhand net clearance (m)",2.297,1.865,1.6698,3.18774,,,20718
+"plot",2026-10-06,"Backhand net clearance (m)",1.665,1.865,1.30483,2.05969,,,20732
+"plot",2026-10-12,"Backhand net clearance (m)",1.829,1.865,1.43242,2.23066,,,20738
+"plot",2026-10-19,"Backhand net clearance (m)",1.865,1.865,1.41435,2.28152,,,20745
+"plot",2026-10-26,"Backhand net clearance (m)",1.92,1.865,1.50405,2.35116,,,20752
+"plot",2026-11-03,"Backhand net clearance (m)",1.865,1.865,1.45907,2.40264,,,20760
+"plot",2026-11-10,"Backhand net clearance (m)",1.781,1.865,1.39674,2.12595,,,20767
+"plot",2026-11-17,"Backhand net clearance (m)",1.772,1.865,1.29626,2.20861,,,20774
+"plot",2026-11-24,"Backhand net clearance (m)",1.971,1.865,1.55261,2.39299,,,20781
+"plot",2026-12-01,"Backhand net clearance (m)",1.799,1.865,1.4645,2.20226,,,20788
+"plot",2026-12-08,"Backhand net clearance (m)",1.758,1.865,1.42015,2.19941,,,20795
+"plot",2026-12-15,"Backhand net clearance (m)",1.761,1.865,1.33251,2.138,,,20802
+"plot",2026-06-08,"Forehand stroke speed, cross-court drills (mph)",50.8,51.4,46.9,52.975,,,20612
+"plot",2026-06-29,"Forehand stroke speed, cross-court drills (mph)",50.25,51.4,46.525,52.5,,,20633
+"plot",2026-07-06,"Forehand stroke speed, cross-court drills (mph)",55.5,51.4,52.3,58.9,,,20640
+"plot",2026-07-13,"Forehand stroke speed, cross-court drills (mph)",55.05,51.4,50.225,57.875,,,20647
+"plot",2026-07-20,"Forehand stroke speed, cross-court drills (mph)",51.3,51.4,47.2,55,,,20654
+"plot",2026-08-03,"Forehand stroke speed, cross-court drills (mph)",53.7,51.4,48.725,57.875,,,20668
+"plot",2026-08-17,"Forehand stroke speed, cross-court drills (mph)",51.5,51.4,47.75,54.325,,,20682
+"plot",2026-08-31,"Forehand stroke speed, cross-court drills (mph)",53.2,51.4,48.7,58.5,,,20696
+"plot",2026-09-07,"Forehand stroke speed, cross-court drills (mph)",44.1,51.4,37,50.55,,,20703
+"plot",2026-09-14,"Forehand stroke speed, cross-court drills (mph)",39.25,51.4,34.4,48.15,,,20710
+"plot",2026-09-22,"Forehand stroke speed, cross-court drills (mph)",39.4,51.4,35.35,48.45,,,20718
+"plot",2026-10-06,"Forehand stroke speed, cross-court drills (mph)",52.4,51.4,47.1,54.9,,,20732
+"plot",2026-10-12,"Forehand stroke speed, cross-court drills (mph)",51.85,51.4,49.3,54.425,,,20738
+"plot",2026-10-19,"Forehand stroke speed, cross-court drills (mph)",52.5,51.4,49.3,55.1,,,20745
+"plot",2026-10-26,"Forehand stroke speed, cross-court drills (mph)",52.1,51.4,49.575,54.9,,,20752
+"plot",2026-11-03,"Forehand stroke speed, cross-court drills (mph)",49.45,51.4,46.225,52.5,,,20760
+"plot",2026-11-10,"Forehand stroke speed, cross-court drills (mph)",51.5,51.4,47.575,54.45,,,20767
+"plot",2026-11-17,"Forehand stroke speed, cross-court drills (mph)",52.6,51.4,49.225,56.5,,,20774
+"plot",2026-11-24,"Forehand stroke speed, cross-court drills (mph)",49.6,51.4,45.725,52.6,,,20781
+"plot",2026-12-01,"Forehand stroke speed, cross-court drills (mph)",47.55,51.4,43.9,50.475,,,20788
+"plot",2026-12-08,"Forehand stroke speed, cross-court drills (mph)",49.9,51.4,46.65,53.3,,,20795
+"plot",2026-12-15,"Forehand stroke speed, cross-court drills (mph)",50.3,51.4,46,53.3,,,20802
+"plot",2026-06-08,"Backhand stroke speed, cross-court drills (mph)",52.7,47.45,48.125,56.3,,,20612
+"plot",2026-06-29,"Backhand stroke speed, cross-court drills (mph)",47.6,47.45,43.85,52.725,,,20633
+"plot",2026-07-06,"Backhand stroke speed, cross-court drills (mph)",46.8,47.45,39.2,48.8,,,20640
+"plot",2026-07-13,"Backhand stroke speed, cross-court drills (mph)",51,47.45,46.3,54.2,,,20647
+"plot",2026-07-20,"Backhand stroke speed, cross-court drills (mph)",44.7,47.45,40.675,48.025,,,20654
+"plot",2026-08-03,"Backhand stroke speed, cross-court drills (mph)",48.65,47.45,45.15,52.2,,,20668
+"plot",2026-08-17,"Backhand stroke speed, cross-court drills (mph)",45.3,47.45,40.775,48.7,,,20682
+"plot",2026-08-31,"Backhand stroke speed, cross-court drills (mph)",49.15,47.45,44.5,53.4,,,20696
+"plot",2026-09-07,"Backhand stroke speed, cross-court drills (mph)",42.3,47.45,35.2,48.1,,,20703
+"plot",2026-09-14,"Backhand stroke speed, cross-court drills (mph)",46.7,47.45,40.95,50.5,,,20710
+"plot",2026-09-22,"Backhand stroke speed, cross-court drills (mph)",37.4,47.45,33.2,45.05,,,20718
+"plot",2026-10-06,"Backhand stroke speed, cross-court drills (mph)",47.1,47.45,44.375,50.625,,,20732
+"plot",2026-10-12,"Backhand stroke speed, cross-court drills (mph)",48.4,47.45,44.85,51.65,,,20738
+"plot",2026-10-19,"Backhand stroke speed, cross-court drills (mph)",49,47.45,45.9,51.8,,,20745
+"plot",2026-10-26,"Backhand stroke speed, cross-court drills (mph)",46.7,47.45,44.25,49.5,,,20752
+"plot",2026-11-03,"Backhand stroke speed, cross-court drills (mph)",45.5,47.45,41.95,49.05,,,20760
+"plot",2026-11-10,"Backhand stroke speed, cross-court drills (mph)",50.15,47.45,46.725,53.075,,,20767
+"plot",2026-11-17,"Backhand stroke speed, cross-court drills (mph)",48.2,47.45,45.1,51.2,,,20774
+"plot",2026-11-24,"Backhand stroke speed, cross-court drills (mph)",45,47.45,41.9,47.25,,,20781
+"plot",2026-12-01,"Backhand stroke speed, cross-court drills (mph)",47.3,47.45,44.1,50.35,,,20788
+"plot",2026-12-08,"Backhand stroke speed, cross-court drills (mph)",47.85,47.45,44.2,50.9,,,20795
+"plot",2026-12-15,"Backhand stroke speed, cross-court drills (mph)",50.1,47.45,45.7,53.7,,,20802
+"plot",2026-06-08,"Stroke rate, forehand cross-court drill (strokes/min)",28.1132,30.6689,,,,,20612
+"plot",2026-06-29,"Stroke rate, forehand cross-court drill (strokes/min)",29.5327,30.6689,,,,,20633
+"plot",2026-07-06,"Stroke rate, forehand cross-court drill (strokes/min)",31.5652,30.6689,,,,,20640
+"plot",2026-07-13,"Stroke rate, forehand cross-court drill (strokes/min)",31.3043,30.6689,,,,,20647
+"plot",2026-07-20,"Stroke rate, forehand cross-court drill (strokes/min)",29.932,30.6689,,,,,20654
+"plot",2026-08-03,"Stroke rate, forehand cross-court drill (strokes/min)",30.7609,30.6689,,,,,20668
+"plot",2026-08-17,"Stroke rate, forehand cross-court drill (strokes/min)",30.5769,30.6689,,,,,20682
+"plot",2026-08-31,"Stroke rate, forehand cross-court drill (strokes/min)",31.1321,30.6689,,,,,20696
+"plot",2026-09-07,"Stroke rate, forehand cross-court drill (strokes/min)",27.92,30.6689,,,,,20703
+"plot",2026-09-14,"Stroke rate, forehand cross-court drill (strokes/min)",30.5,30.6689,,,,,20710
+"plot",2026-09-22,"Stroke rate, forehand cross-court drill (strokes/min)",26.7857,30.6689,,,,,20718
+"plot",2026-10-06,"Stroke rate, forehand cross-court drill (strokes/min)",30.8333,30.6689,,,,,20732
+"plot",2026-10-12,"Stroke rate, forehand cross-court drill (strokes/min)",30.5217,30.6689,,,,,20738
+"plot",2026-10-19,"Stroke rate, forehand cross-court drill (strokes/min)",31.9685,30.6689,,,,,20745
+"plot",2026-10-26,"Stroke rate, forehand cross-court drill (strokes/min)",31.6794,30.6689,,,,,20752
+"plot",2026-11-03,"Stroke rate, forehand cross-court drill (strokes/min)",31.2295,30.6689,,,,,20760
+"plot",2026-11-10,"Stroke rate, forehand cross-court drill (strokes/min)",30.2479,30.6689,,,,,20767
+"plot",2026-11-17,"Stroke rate, forehand cross-court drill (strokes/min)",31.0317,30.6689,,,,,20774
+"plot",2026-11-24,"Stroke rate, forehand cross-court drill (strokes/min)",31.7391,30.6689,,,,,20781
+"plot",2026-12-01,"Stroke rate, forehand cross-court drill (strokes/min)",30.365,30.6689,,,,,20788
+"plot",2026-12-08,"Stroke rate, forehand cross-court drill (strokes/min)",30.0885,30.6689,,,,,20795
+"plot",2026-12-15,"Stroke rate, forehand cross-court drill (strokes/min)",32.6549,30.6689,,,,,20802
+"plot",2026-06-08,"Stroke rate, backhand cross-court drill (strokes/min)",27.5833,29.5763,,,,,20612
+"plot",2026-06-29,"Stroke rate, backhand cross-court drill (strokes/min)",28.9922,29.5763,,,,,20633
+"plot",2026-07-06,"Stroke rate, backhand cross-court drill (strokes/min)",,29.5763,,,,,20640
+"plot",2026-07-13,"Stroke rate, backhand cross-court drill (strokes/min)",29.4175,29.5763,,,,,20647
+"plot",2026-07-20,"Stroke rate, backhand cross-court drill (strokes/min)",27.7778,29.5763,,,,,20654
+"plot",2026-08-03,"Stroke rate, backhand cross-court drill (strokes/min)",29.901,29.5763,,,,,20668
+"plot",2026-08-17,"Stroke rate, backhand cross-court drill (strokes/min)",25.3704,29.5763,,,,,20682
+"plot",2026-08-31,"Stroke rate, backhand cross-court drill (strokes/min)",29.5763,29.5763,,,,,20696
+"plot",2026-09-07,"Stroke rate, backhand cross-court drill (strokes/min)",28.1522,29.5763,,,,,20703
+"plot",2026-09-14,"Stroke rate, backhand cross-court drill (strokes/min)",29.8113,29.5763,,,,,20710
+"plot",2026-09-22,"Stroke rate, backhand cross-court drill (strokes/min)",27.7612,29.5763,,,,,20718
+"plot",2026-10-06,"Stroke rate, backhand cross-court drill (strokes/min)",26.1538,29.5763,,,,,20732
+"plot",2026-10-12,"Stroke rate, backhand cross-court drill (strokes/min)",29.3878,29.5763,,,,,20738
+"plot",2026-10-19,"Stroke rate, backhand cross-court drill (strokes/min)",29.7087,29.5763,,,,,20745
+"plot",2026-10-26,"Stroke rate, backhand cross-court drill (strokes/min)",31.8852,29.5763,,,,,20752
+"plot",2026-11-03,"Stroke rate, backhand cross-court drill (strokes/min)",26.96,29.5763,,,,,20760
+"plot",2026-11-10,"Stroke rate, backhand cross-court drill (strokes/min)",30.7692,29.5763,,,,,20767
+"plot",2026-11-17,"Stroke rate, backhand cross-court drill (strokes/min)",30.1695,29.5763,,,,,20774
+"plot",2026-11-24,"Stroke rate, backhand cross-court drill (strokes/min)",29.6262,29.5763,,,,,20781
+"plot",2026-12-01,"Stroke rate, backhand cross-court drill (strokes/min)",31.1111,29.5763,,,,,20788
+"plot",2026-12-08,"Stroke rate, backhand cross-court drill (strokes/min)",30.9449,29.5763,,,,,20795
+"plot",2026-12-15,"Stroke rate, backhand cross-court drill (strokes/min)",30.6504,29.5763,,,,,20802
+"plot",2026-06-08,"Forehand accurate strokes per rally (strokes)",6.5,6.055,,,4.2,9.25,20612
+"plot",2026-06-29,"Forehand accurate strokes per rally (strokes)",4.21212,6.055,,,3.15152,5.45455,20633
+"plot",2026-07-06,"Forehand accurate strokes per rally (strokes)",5.37931,6.055,,,4.275,6.58707,20640
+"plot",2026-07-13,"Forehand accurate strokes per rally (strokes)",3.92105,6.055,,,3.23684,4.63224,20647
+"plot",2026-07-20,"Forehand accurate strokes per rally (strokes)",4.64286,6.055,,,3.61905,5.7619,20654
+"plot",2026-08-03,"Forehand accurate strokes per rally (strokes)",5,6.055,,,3.65109,6.39239,20668
+"plot",2026-08-17,"Forehand accurate strokes per rally (strokes)",4.15152,6.055,,,3.12045,5.42424,20682
+"plot",2026-08-31,"Forehand accurate strokes per rally (strokes)",4.44828,6.055,,,3.10345,5.86207,20696
+"plot",2026-09-07,"Forehand accurate strokes per rally (strokes)",3.81579,6.055,,,2.94737,4.86842,20703
+"plot",2026-09-14,"Forehand accurate strokes per rally (strokes)",5.75,6.055,,,4,7.75,20710
+"plot",2026-09-22,"Forehand accurate strokes per rally (strokes)",5,6.055,,,3.875,6.25,20718
+"plot",2026-10-06,"Forehand accurate strokes per rally (strokes)",4.87879,6.055,,,3.84848,5.93939,20732
+"plot",2026-10-12,"Forehand accurate strokes per rally (strokes)",6.5,6.055,,,4.58333,8.16771,20738
+"plot",2026-10-19,"Forehand accurate strokes per rally (strokes)",6.65385,6.055,,,4.96154,8.5,20745
+"plot",2026-10-26,"Forehand accurate strokes per rally (strokes)",8.66667,6.055,,,5.76071,11.8107,20752
+"plot",2026-11-03,"Forehand accurate strokes per rally (strokes)",7.63636,6.055,,,5.08977,10.6818,20760
+"plot",2026-11-10,"Forehand accurate strokes per rally (strokes)",6.36,6.055,,,4.359,8.88,20767
+"plot",2026-11-17,"Forehand accurate strokes per rally (strokes)",7.34783,6.055,,,5.34565,9.52174,20774
+"plot",2026-11-24,"Forehand accurate strokes per rally (strokes)",13.8333,6.055,,,7.83333,20.3354,20781
+"plot",2026-12-01,"Forehand accurate strokes per rally (strokes)",12.4667,6.055,,,7.865,17.335,20788
+"plot",2026-12-08,"Forehand accurate strokes per rally (strokes)",7.14286,6.055,,,4.61905,10.525,20795
+"plot",2026-12-15,"Forehand accurate strokes per rally (strokes)",14.75,6.055,,,7.83333,23.3354,20802
+"plot",2026-06-08,"Backhand accurate strokes per rally (strokes)",3.30233,4.22581,,,2.44186,4.37209,20612
+"plot",2026-06-29,"Backhand accurate strokes per rally (strokes)",2.89091,4.22581,,,2.36318,3.43636,20633
+"plot",2026-07-13,"Backhand accurate strokes per rally (strokes)",2.73333,4.22581,,,2.04444,3.57833,20647
+"plot",2026-07-20,"Backhand accurate strokes per rally (strokes)",5,4.22581,,,3.69917,6.40083,20654
+"plot",2026-08-03,"Backhand accurate strokes per rally (strokes)",4.22581,4.22581,,,3.19274,5.48387,20668
+"plot",2026-08-17,"Backhand accurate strokes per rally (strokes)",3.5,4.22581,,,2.6,4.60083,20682
+"plot",2026-08-31,"Backhand accurate strokes per rally (strokes)",3.64103,4.22581,,,2.92308,4.41026,20696
+"plot",2026-09-07,"Backhand accurate strokes per rally (strokes)",3.5,4.22581,,,2.78571,4.32143,20703
+"plot",2026-09-14,"Backhand accurate strokes per rally (strokes)",7,4.22581,,,5.1,8.95,20710
+"plot",2026-09-22,"Backhand accurate strokes per rally (strokes)",3.79412,4.22581,,,2.85221,4.94191,20718
+"plot",2026-10-06,"Backhand accurate strokes per rally (strokes)",3.81579,4.22581,,,3.15789,4.63224,20732
+"plot",2026-10-12,"Backhand accurate strokes per rally (strokes)",4.61538,4.22581,,,3.38365,6.15385,20738
+"plot",2026-10-19,"Backhand accurate strokes per rally (strokes)",4.03125,4.22581,,,3.03125,5.12578,20745
+"plot",2026-10-26,"Backhand accurate strokes per rally (strokes)",8.04762,4.22581,,,5.66548,10.8583,20752
+"plot",2026-11-03,"Backhand accurate strokes per rally (strokes)",5.25,4.22581,,,3.64286,6.78571,20760
+"plot",2026-11-10,"Backhand accurate strokes per rally (strokes)",4.91667,4.22581,,,3.54167,6.41667,20767
+"plot",2026-11-17,"Backhand accurate strokes per rally (strokes)",4.02778,4.22581,,,3.13889,4.88889,20774
+"plot",2026-11-24,"Backhand accurate strokes per rally (strokes)",7.3,4.22581,,,5.1,9.80375,20781
+"plot",2026-12-01,"Backhand accurate strokes per rally (strokes)",6.65217,4.22581,,,4.65217,9.34891,20788
+"plot",2026-12-08,"Backhand accurate strokes per rally (strokes)",6.88,4.22581,,,5.038,8.64,20795
+"plot",2026-12-15,"Backhand accurate strokes per rally (strokes)",4.90625,4.22581,,,3.625,6.46875,20802
+"layer_6_blank",,"Forehand net clearance (m)",1.16239,,,,,,20732
+"layer_6_blank",,"Forehand net clearance (m)",3.26867,,,,,,20732
+"layer_6_blank",,"Backhand net clearance (m)",1.16239,,,,,,20732
+"layer_6_blank",,"Backhand net clearance (m)",3.26867,,,,,,20732
+"layer_6_blank",,"Forehand stroke speed, cross-court drills (mph)",33.2,,,,,,20732
+"layer_6_blank",,"Forehand stroke speed, cross-court drills (mph)",58.9,,,,,,20732
+"layer_6_blank",,"Backhand stroke speed, cross-court drills (mph)",33.2,,,,,,20732
+"layer_6_blank",,"Backhand stroke speed, cross-court drills (mph)",58.9,,,,,,20732
+"layer_6_blank",,"Stroke rate, forehand cross-court drill (strokes/min)",25.3704,,,,,,20732
+"layer_6_blank",,"Stroke rate, forehand cross-court drill (strokes/min)",32.6549,,,,,,20732
+"layer_6_blank",,"Stroke rate, backhand cross-court drill (strokes/min)",25.3704,,,,,,20732
+"layer_6_blank",,"Stroke rate, backhand cross-court drill (strokes/min)",32.6549,,,,,,20732

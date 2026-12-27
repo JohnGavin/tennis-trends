@@ -1,0 +1,322 @@
+# Body of scripts/update_segments.R (#205, Stage 1), moved into a
+# function that takes `paths`. The comment that headed the script follows, unchanged.
+#
+# Computes per-match drill-phase segments (mini_tennis / net_volley /
+# forehand_cross_court / backhand_cross_court, or NA when the fixed
+# 5-drill order doesn't apply) via segment_session_drills() and stores
+# them in tennis.duckdb's shot_segments table, so dashboard.qmd and
+# scripts/make_artifact_charts.R can read segments without live-fetching
+# per-shot data on every render.
+#
+# #106 step 16: switched from segment_session_shots() (the
+# behavioural bin classifier -- #83's mid-rally boundary
+# artefact, and one brisk warm-up from mislabelling a drill per the
+# design-review's Drill stage) to segment_session_drills() (the
+# structural 60s-gap positional split -- confirmed 10/10 sessions in the
+# design review, "the strongest result in the review"). See
+# R/segment_drills.R's own docs for the full comparison.
+#
+# Segmentation now runs PER SESSION DATE, not per raw match_id -- unlike
+# the old per-match classifier, segment_session_drills() needs to see a
+# session's full 5-drill structure to find exactly 5 segments. A same-day
+# session split into two recordings (e.g. 6 Jul 2026) would otherwise
+# have each half segmented alone, and neither half contains all 5 drills
+# -- every row in both matches would come back regime = NA. Shots from
+# every match sharing a session_date (derived from each match's own first
+# shot, the same as sv_parse_match()'s session_date) are combined,
+# segmented ONCE, and the resulting segment_index/regime/regime_occurrence
+# are then mapped back onto each contributing match's own rows. Per-match
+# aggregates (duration_min, n_shots, n_host_shots, n_guest_shots, the wing
+# counts, the guest speed/accuracy stats) are still computed from each
+# match's OWN shots within a segment, not the combined date-group's --
+# only the drill CLASSIFICATION is computed on the combined view. Storage
+# stays one row per (match_id, segment_index), as before; a segment that
+# spans the cross-match gap (not observed in this dataset -- the gap
+# itself is always one of the 4 drill boundaries) would simply produce
+# two rows, one per match, exactly like any other case where a date has
+# more than one match.
+#
+# Also computes, per segment: n_guest_gs_left/n_guest_gs_right (guest
+# ground-stroke wing counts, used by the "forehand share in net_volley"
+# artifact chart — #3's forehand-preference finding), and
+# guest_speed_mean_mph/guest_speed_median_mph/guest_in_pct (guest shot
+# speed and accuracy, across all guest shot types in that segment --
+# #3's per-segment speed/accuracy request). shot_in comes from
+# sv_parse_shots()'s derived net/bounce-location heuristic (see
+# R/fetch_swingvision.R). This enrichment is script-level, not part of
+# segment_session_drills()'s own contract (R/segment_drills.R) — keeping
+# it out of that tested function avoids touching its existing snapshot
+# tests for a downstream-only need.
+#
+# Also persists every shot, tagged with its segment_index/regime, into the
+# shot_detail table -- the pooled shot-level source for a distribution/
+# percentile view faceted by regime (#3), so that view doesn't
+# need to re-fetch per-shot data on every render either.
+#
+# Also computes one row per rally (SwingVision's own `pid` field, taken
+# as-is via sv_parse_shots()'s `rally_id` -- see that function's docs for
+# why this needs no time-gap heuristic) and stores it in a new `rallies`
+# table: n_shots, duration, and the regime the rally belongs to (the mode
+# of its shots' regimes -- a rally should sit within one segment, but a
+# rally spanning a segment boundary is possible at the edges).
+
+
+#' Split every session into drills and rallies and store them
+#'
+#' Body of `scripts/update_segments.R`: fetches the per-stroke data of every listed
+#' share link, finds each session date's five drills with
+#' [segment_session_drills()] (per session date, not per recording), adds the
+#' per-segment wing counts and the guest speed and accuracy, and stores
+#' `shot_segments`, `shot_detail` and `rallies`. A fetch that fails stops the run
+#' before anything is written.
+#'
+#' @param paths [pipeline_paths()].
+#' @param matches Ignored; pass the matches step so it runs after it (a targets dependency).
+#' @param ... Ignored; pass further targets here so they are dependencies.
+#' @param offline When `TRUE` (see [pipeline_offline()]) nothing is fetched and the
+#'   current fingerprint is returned.
+#' @return [db_fingerprint()] of `shot_segments`, `shot_detail` and `rallies`.
+#' @export
+ingest_segments <- function(paths = pipeline_paths(), matches = NULL, ..., offline = pipeline_offline()) {
+  tables <- c("shot_segments", "shot_detail", "rallies")
+  if (offline) {
+    message("Offline: not fetching shots; returning the fingerprint of the stored tables.")
+    return(db_fingerprint(paths$database, tables))
+  }
+  urls <- match_urls(paths)
+  if (length(urls) == 0L) {
+    message("No URLs in the matches list -- nothing to do.")
+    return(db_fingerprint(paths$database, tables))
+  }
+
+  failed <- character()
+  fetch_one <- function(u) {
+    token <- sv_token(u)
+    shots <- tryCatch(fetch_swingvision_shots(u), error = function(e) {
+      message(sprintf("  ! failed to fetch shots for %s: %s", token, conditionMessage(e)))
+      failed <<- c(failed, token)
+      NULL
+    })
+    if (is.null(shots) || nrow(shots) == 0L) return(NULL)
+    list(token = token, shots = shots,
+         session_date = as.Date(shots$started_at[1], tz = "Europe/London"))
+  }
+
+  # One match's own shots, tagged with segment_index/regime/regime_occurrence
+  # already assigned from the DATE-GROUP's combined classification (see
+  # below) -- this function only computes this match's own per-segment
+  # aggregates and shot/rally rows, matching the previous per-match shape.
+  finish_one_match <- function(shots) {
+    seg_summary <- shots |>
+      dplyr::group_by(segment_index, regime, regime_occurrence) |>
+      dplyr::summarise(
+        start_time    = min(started_at),
+        end_time      = max(ended_at),
+        n_shots       = dplyr::n(),
+        n_host_shots  = sum(player == "host"),
+        n_guest_shots = sum(player == "guest"),
+        .groups = "drop"
+      ) |>
+      dplyr::mutate(duration_min = round(as.numeric(difftime(end_time, start_time, units = "mins")), 1)) |>
+      as.data.frame()
+
+    wing_counts <- shots |>
+      dplyr::filter(player == "guest", hit_type == "ground_stroke", hit_wing %in% c("left", "right")) |>
+      dplyr::group_by(segment_index) |>
+      dplyr::summarise(
+        n_guest_gs_left  = sum(hit_wing == "left"),
+        n_guest_gs_right = sum(hit_wing == "right"),
+        .groups = "drop"
+      )
+
+    guest_stats <- shots |>
+      dplyr::filter(player == "guest") |>
+      dplyr::group_by(segment_index) |>
+      dplyr::summarise(
+        guest_speed_mean_mph   = round(mean(shot_speed_mph, na.rm = TRUE), 1),
+        guest_speed_median_mph = round(stats::median(shot_speed_mph, na.rm = TRUE), 1),
+        guest_in_pct           = round(100 * mean(shot_in), 1),
+        .groups = "drop"
+      )
+
+    segs <- seg_summary |>
+      dplyr::left_join(wing_counts, by = "segment_index") |>
+      dplyr::left_join(guest_stats, by = "segment_index")
+    segs$n_guest_gs_left  <- ifelse(is.na(segs$n_guest_gs_left),  0L, segs$n_guest_gs_left)
+    segs$n_guest_gs_right <- ifelse(is.na(segs$n_guest_gs_right), 0L, segs$n_guest_gs_right)
+    segs$match_id <- shots$match_id[1]
+
+    # #106 step 10: persist the fields the 2026-09-16/17
+    # investigation actually needed (video-elapsed time, court-side for the
+    # corrected shot_in fault logic, net-clearance height) instead of the
+    # narrower original set -- every one of those investigations previously
+    # required a live API re-fetch because shot_detail didn't carry them.
+    shot_rows <- shots[, c(
+      "match_id", "shot_id", "rally_id", "player", "started_at", "hit_type", "hit_wing", "spin_type",
+      "shot_speed_mph", "shot_in", "segment_index", "regime", "regime_occurrence",
+      "hit_frame", "video_elapsed_sec", "hit_court_side", "bounce_court_side", "net_clearance_m",
+      "bounce_location_long", "bounce_location_lat"
+    )]
+
+    mode_num <- function(x) as.numeric(names(sort(table(x), decreasing = TRUE))[1])
+    # pmax(0, ...): rare source-data anomaly (2 of 836 rallies across the
+    # dataset so far, both the opening feed of a match's rally_id=1) where an
+    # individual shot's own ended_at is earlier than its started_at, producing
+    # a negative duration for a 1-shot rally. Root cause is in SwingVision's
+    # own timestamps, not derivable from outside the API; clamping to 0 avoids
+    # a misleading negative rally length without discarding the rally.
+    #
+    # regime/regime_occurrence come from a join on the rally's modal
+    # segment_index (not a separately-computed mode of regime/occurrence) so
+    # both fields always agree with the same segment.
+    rallies <- shots |>
+      dplyr::filter(!is.na(rally_id)) |>
+      dplyr::group_by(rally_id) |>
+      dplyr::summarise(
+        start_time    = min(started_at),
+        end_time      = max(ended_at),
+        duration_sec  = pmax(0, round(as.numeric(difftime(max(ended_at), min(started_at), units = "secs")), 1)),
+        n_shots       = dplyr::n(),
+        segment_index = mode_num(segment_index),
+        .groups = "drop"
+      ) |>
+      dplyr::left_join(dplyr::select(segs, segment_index, regime, regime_occurrence), by = "segment_index")
+    rallies$match_id <- shots$match_id[1]
+
+    list(segs = segs, shots = shot_rows, rallies = rallies)
+  }
+
+  # Segment one session-date's worth of matches together. `reference`
+  # (#154) picks the 5th boundary when the pause threshold finds only 4.
+  segment_date <- function(group, reference = NULL) {
+    combined <- dplyr::bind_rows(lapply(group, `[[`, "shots")) |> dplyr::arrange(started_at)
+    # #172: a drill below the duration/shot floor (a recording that ended mid-drill) is a gap, not an instance.
+    tryCatch(relabel_short_drills(segment_session_drills(combined, reference = reference)), error = function(e) {
+      message(sprintf("  ! failed to segment date group (%s): %s",
+                       as.character(group[[1]]$session_date), conditionMessage(e)))
+      NULL
+    })
+  }
+
+  # Hand each match's own shots, tagged from its date's segments, to
+  # finish_one_match().
+  segment_date_group <- function(group, date_segs) {
+    if (is.null(date_segs) || nrow(date_segs) == 0L) return(list())
+
+    lapply(group, function(g) {
+      shots <- g$shots
+      seg_idx <- pmax(findInterval(shots$started_at, date_segs$start_time), 1L)
+      shots$segment_index    <- date_segs$drill_index[seg_idx]
+      shots$regime           <- date_segs$regime[seg_idx]
+      shots$regime_occurrence <- date_segs$regime_occurrence[seg_idx]
+      finish_one_match(shots)
+    })
+  }
+
+
+  message(sprintf("Fetching %d match(es) from the SwingVision share API...", length(urls)))
+  fetched <- lapply(urls, fetch_one)
+  abort_failed_fetches(failed, "shot")
+  fetched <- Filter(Negate(is.null), fetched)
+  if (length(fetched) == 0L) {
+    message("No shots fetched -- nothing to write.")
+    return(db_fingerprint(paths$database, tables))
+  }
+
+  # #164: ask for the first-stroke video time of every NEW recording
+  # (one whose strokes are not yet in shot_detail), while its video can still be
+  # watched. A blank answer skips; a run with no terminal never waits and warns
+  # with the share URL instead. The pure parts live in R/video_anchor_prompt.R.
+  anchors_path <- file.path(paths$data_raw_dir, "video_anchors.csv")
+  known_con <- tennis_db_connect(paths$database)
+  known_ids <- as.character(unique(tennis_shot_detail(known_con)$match_id))
+  DBI::dbDisconnect(known_con, shutdown = TRUE)
+  new_recordings <- Filter(function(g) !as.character(g$shots$match_id[1]) %in% known_ids, fetched)
+  # One asker (one stdin connection) for the whole run, closed after the loop
+  # (roborev job 14532).
+  anchor_ask <- if (can_ask_video_anchor()) video_anchor_asker()
+  for (g in new_recordings) {
+    need <- missing_video_anchors(
+      data.frame(session_date = g$session_date, share_token = g$token),
+      read_video_anchors(anchors_path)
+    )
+    if (nrow(need) == 0L) next
+    if (!is.null(anchor_ask)) {
+      sec <- ask_video_anchor(video_anchor_prompt(g$shots, g$token), ask = anchor_ask)
+      if (is.null(sec)) {
+        cli::cli_alert_info("No anchor recorded for {g$session_date}: skipped. Video: {need$share_url}")
+      } else {
+        frame_sec <- video_anchor_first_stroke(g$shots)$video_frame_sec
+        append_video_anchor(
+          g$session_date, sec, anchors_path,
+          note = sprintf("frame-based %s, seen in the video at %s (user, asked at ingest, #164)",
+                         video_time_label(frame_sec), video_time_label(sec))
+        )
+        cli::cli_alert_success("Anchor for {g$session_date} saved to {.file {anchors_path}}.")
+      }
+    } else {
+      cli::cli_warn(c(
+        "!" = "No video anchor for the new session {g$session_date}: not asked (no terminal to answer on).",
+        "i" = "Video: {need$share_url}",
+        "i" = "Add a row to {.file {anchors_path}} while the video can still be watched (#164)."
+      ))
+    }
+  }
+  if (!is.null(anchor_ask)) attr(anchor_ask, "close")()
+
+  by_date <- split(fetched, vapply(fetched, function(g) as.character(g$session_date), character(1)))
+  message(sprintf("Segmenting %d session date(s)...", length(by_date)))
+  # Pass 1: pause threshold only. Pass 2 (#154): sessions where it
+  # found only 4 drills are re-split using the typical stroke rate and speed of
+  # each drill in the sessions it split cleanly.
+  segs_by_date <- lapply(by_date, segment_date)
+  clean <- Filter(function(s) identical(attr(s, "boundary_method"), "gap"), segs_by_date)
+  ref_shots <- dplyr::bind_rows(lapply(names(clean), function(d) {
+    combined <- dplyr::bind_rows(lapply(by_date[[d]], `[[`, "shots")) |> dplyr::arrange(started_at)
+    s <- clean[[d]]
+    combined$drill_index <- s$drill_index[pmax(findInterval(combined$started_at, s$start_time), 1L)]
+    combined$session <- d
+    combined
+  }))
+  reference <- if (nrow(ref_shots) > 0L) drill_metric_reference(ref_shots) else NULL
+  for (d in names(segs_by_date)) {
+    m <- attr(segs_by_date[[d]], "boundary_method")
+    if (!identical(m, "fallback_longest")) next
+    if (is.null(reference)) {
+      message(sprintf("  %s: 4 drills by pauses; 5th split at the longest pause (no reference yet).", d))
+      next
+    }
+    longest <- segs_by_date[[d]]
+    segs_by_date[[d]] <- segment_date(by_date[[d]], reference = reference)
+    agree <- identical(longest$start_time, segs_by_date[[d]]$start_time)
+    message(sprintf("  %s: 4 drills by pauses; 5th split by drill match (%s the longest pause).",
+                    d, if (agree) "same as" else "DIFFERENT from"))
+  }
+  results <- unlist(Map(segment_date_group, by_date, segs_by_date), recursive = FALSE)
+
+  if (length(results) == 0L) {
+    message("No segments computed -- nothing to write.")
+    return(db_fingerprint(paths$database, tables))
+  }
+  segments    <- dplyr::bind_rows(lapply(results, `[[`, "segs"))
+  shot_detail <- dplyr::bind_rows(lapply(results, `[[`, "shots"))
+  rallies     <- dplyr::bind_rows(lapply(results, `[[`, "rallies"))
+
+  con <- tennis_db_connect(paths$database)
+  on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
+  n_segs    <- tennis_db_upsert(con, segments, key = "match_id", table = "shot_segments")
+  n_shots   <- tennis_db_upsert(con, shot_detail, key = "match_id", table = "shot_detail")
+  n_rallies <- tennis_db_upsert(con, rallies, key = "match_id", table = "rallies")
+
+  message(sprintf(
+    "Upserted %d segment row(s), %d shot row(s), %d rally row(s) across %d match(es).",
+    n_segs, n_shots, n_rallies, length(results)
+  ))
+  print(as.data.frame(tennis_segments(con)[, c(
+    "match_id", "segment_index", "regime", "duration_min", "n_shots",
+    "guest_speed_mean_mph", "guest_in_pct"
+  )]))
+  DBI::dbDisconnect(con, shutdown = TRUE)
+  on.exit()
+  db_fingerprint(paths$database, tables)
+}

@@ -1,0 +1,104 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<svg xmlns='http://www.w3.org/2000/svg' xmlns:xlink='http://www.w3.org/1999/xlink' width='475.20pt' height='288.00pt' viewBox='0 0 475.20 288.00'>
+<g class='svglite'>
+<defs>
+  <style type='text/css'><![CDATA[
+    .svglite line, .svglite polyline, .svglite polygon, .svglite path, .svglite rect, .svglite circle {
+      fill: none;
+      stroke: #000000;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-miterlimit: 10.00;
+    }
+    .svglite text {
+      white-space: pre;
+    }
+    .svglite g.glyphgroup path {
+      fill: inherit;
+      stroke: none;
+    }
+  ]]></style>
+</defs>
+<rect width='100%' height='100%' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke: none; fill: none;'/>
+<defs>
+  <clipPath id='cpMC4wMHw0NzUuMjB8MC4wMHwyODguMDA='>
+    <rect style='fill: none; stroke: #000000; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00;' x='0.00' y='0.00' width='475.20' height='288.00' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMC4wMHw0NzUuMjB8MC4wMHwyODguMDA=)'>
+<rect x='0.00' y='0.00' width='475.20' height='288.00' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.26; stroke: none; fill: #EEF2EE;' />
+</g>
+<defs>
+  <clipPath id='cpMTM4Ljk0fDQ1OS4yNnw2NC43MXwyNDMuODc='>
+    <rect style='fill: none; stroke: #000000; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00;' x='138.94' y='64.71' width='320.32' height='179.16' />
+  </clipPath>
+</defs>
+<g clip-path='url(#cpMTM4Ljk0fDQ1OS4yNnw2NC43MXwyNDMuODc=)'>
+<rect x='138.94' y='64.71' width='320.32' height='179.16' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.26; stroke: none; fill: #EEF2EE;' />
+<polyline points='138.94,223.20 459.26,223.20 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='138.94,188.74 459.26,188.74 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='138.94,154.29 459.26,154.29 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='138.94,119.83 459.26,119.83 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='138.94,85.38 459.26,85.38 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='148.64,243.87 148.64,64.71 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='237.15,243.87 237.15,64.71 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='325.65,243.87 325.65,64.71 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<polyline points='414.16,243.87 414.16,64.71 ' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.75; stroke: #D4DCD4; stroke-linecap: butt;' />
+<line x1='396.01' y1='85.38' x2='437.17' y2='85.38' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<line x1='345.12' y1='85.38' x2='313.26' y2='85.38' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<polygon points='396.01,98.30 345.12,98.30 345.12,72.46 396.01,72.46 396.01,98.30 ' style='stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F6FA8; fill-opacity: 0.65;' />
+<line x1='384.07' y1='98.30' x2='384.07' y2='72.46' style='fill: none; stroke-miterlimit: 10.00; stroke-width: 1.92; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter;' />
+<line x1='373.44' y1='119.83' x2='417.70' y2='119.83' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<line x1='325.65' y1='119.83' x2='279.63' y2='119.83' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<polygon points='373.44,132.75 325.65,132.75 325.65,106.91 373.44,106.91 373.44,132.75 ' style='stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F6FA8; fill-opacity: 0.65;' />
+<line x1='339.81' y1='132.75' x2='339.81' y2='106.91' style='fill: none; stroke-miterlimit: 10.00; stroke-width: 1.92; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter;' />
+<circle cx='378.75' cy='154.29' r='1.85' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.71; stroke: #4B5850; stroke-opacity: 0.70; fill: #4B5850; fill-opacity: 0.70;' />
+<circle cx='339.81' cy='154.29' r='1.85' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.71; stroke: #4B5850; stroke-opacity: 0.70; fill: #4B5850; fill-opacity: 0.70;' />
+<circle cx='215.90' cy='154.29' r='1.85' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.71; stroke: #4B5850; stroke-opacity: 0.70; fill: #4B5850; fill-opacity: 0.70;' />
+<circle cx='210.59' cy='154.29' r='1.85' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.71; stroke: #4B5850; stroke-opacity: 0.70; fill: #4B5850; fill-opacity: 0.70;' />
+<line x1='300.87' y1='154.29' x2='327.42' y2='154.29' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<line x1='278.30' y1='154.29' x2='249.54' y2='154.29' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<polygon points='300.87,167.21 278.30,167.21 278.30,141.37 300.87,141.37 300.87,167.21 ' style='stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F6FA8; fill-opacity: 0.65;' />
+<line x1='294.67' y1='167.21' x2='294.67' y2='141.37' style='fill: none; stroke-miterlimit: 10.00; stroke-width: 1.92; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter;' />
+<line x1='305.74' y1='188.74' x2='382.30' y2='188.74' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<line x1='227.41' y1='188.74' x2='180.50' y2='188.74' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<polygon points='305.74,201.66 227.41,201.66 227.41,175.82 305.74,175.82 305.74,201.66 ' style='stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F6FA8; fill-opacity: 0.65;' />
+<line x1='264.58' y1='201.66' x2='264.58' y2='175.82' style='fill: none; stroke-miterlimit: 10.00; stroke-width: 1.92; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter;' />
+<circle cx='286.71' cy='223.20' r='1.85' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.71; stroke: #4B5850; stroke-opacity: 0.70; fill: #4B5850; fill-opacity: 0.70;' />
+<line x1='218.12' y1='223.20' x2='240.69' y2='223.20' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<line x1='177.40' y1='223.20' x2='161.03' y2='223.20' style='fill: none; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt;' />
+<polygon points='218.12,236.12 177.40,236.12 177.40,210.28 218.12,210.28 218.12,236.12 ' style='stroke-miterlimit: 10.00; stroke-width: 0.96; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter; fill: #1F6FA8; fill-opacity: 0.65;' />
+<line x1='195.55' y1='236.12' x2='195.55' y2='210.28' style='fill: none; stroke-miterlimit: 10.00; stroke-width: 1.92; stroke: #4B5850; stroke-linecap: butt; stroke-linejoin: miter;' />
+<circle cx='384.07' cy='85.38' r='3.62' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.84; stroke: #16211D; fill: #16211D;' />
+<circle cx='339.81' cy='119.83' r='3.62' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.84; stroke: #16211D; fill: #16211D;' />
+<circle cx='294.67' cy='154.29' r='3.62' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.84; stroke: #16211D; fill: #16211D;' />
+<circle cx='264.58' cy='188.74' r='3.62' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.84; stroke: #16211D; fill: #16211D;' />
+<circle cx='195.55' cy='223.20' r='3.62' style='stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 0.84; stroke: #16211D; fill: #16211D;' />
+<circle cx='385.84' cy='85.38' r='5.26' style='fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.98; stroke: #A6234B;' />
+<circle cx='394.69' cy='119.83' r='5.26' style='fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.98; stroke: #A6234B;' />
+<circle cx='279.63' cy='154.29' r='5.26' style='fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.98; stroke: #A6234B;' />
+<circle cx='316.80' cy='188.74' r='5.26' style='fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.98; stroke: #A6234B;' />
+<circle cx='194.66' cy='223.20' r='5.26' style='fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-miterlimit: 10.00; stroke-width: 1.98; stroke: #A6234B;' />
+</g>
+<g clip-path='url(#cpMC4wMHw0NzUuMjB8MC4wMHwyODguMDA=)'>
+<text x='133.11' y='221.29' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='121.16px' lengthAdjust='spacingAndGlyphs'>Mini-tennis (n=22, median</text>
+<text x='133.11' y='232.63' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='37.95px' lengthAdjust='spacingAndGlyphs'>6.0 min)</text>
+<text x='133.11' y='186.83' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='112.39px' lengthAdjust='spacingAndGlyphs'>Net volley — late (n=22,</text>
+<text x='133.11' y='198.17' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='75.33px' lengthAdjust='spacingAndGlyphs'>median 6.2 min)</text>
+<text x='133.11' y='152.38' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='118.22px' lengthAdjust='spacingAndGlyphs'>Net volley — early (n=22,</text>
+<text x='133.11' y='163.72' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='75.33px' lengthAdjust='spacingAndGlyphs'>median 6.5 min)</text>
+<text x='133.11' y='117.92' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='101.59px' lengthAdjust='spacingAndGlyphs'>Backhand cross-court</text>
+<text x='133.11' y='129.26' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='113.39px' lengthAdjust='spacingAndGlyphs'>(n=21, median 11.7 min)</text>
+<text x='133.11' y='83.47' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='99.84px' lengthAdjust='spacingAndGlyphs'>Forehand cross-court</text>
+<text x='133.11' y='94.81' text-anchor='end' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='113.39px' lengthAdjust='spacingAndGlyphs'>(n=22, median 11.5 min)</text>
+<text x='148.64' y='257.22' text-anchor='middle' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='11.69px' lengthAdjust='spacingAndGlyphs'>50</text>
+<text x='237.15' y='257.22' text-anchor='middle' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>100</text>
+<text x='325.65' y='257.22' text-anchor='middle' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>150</text>
+<text x='414.16' y='257.22' text-anchor='middle' style='font-size: 10.50px;fill: #4B5850; font-family: "Arial";' textLength='17.53px' lengthAdjust='spacingAndGlyphs'>200</text>
+<text x='299.10' y='275.63' text-anchor='middle' style='font-size: 11.50px;fill: #16211D; font-family: "Arial";' textLength='181.73px' lengthAdjust='spacingAndGlyphs'>Coach's strokes in this drill instance</text>
+<text x='11.96' y='35.25' style='font-size: 11.00px;fill: #4B5850; font-family: "Arial";' textLength='335.22px' lengthAdjust='spacingAndGlyphs'>How much stroke volume does each drill instance actually involve for</text>
+<text x='11.96' y='50.43' style='font-size: 11.00px;fill: #4B5850; font-family: "Arial";' textLength='170.75px' lengthAdjust='spacingAndGlyphs'>Coach, and how consistent is that?</text>
+<text x='11.96' y='22.34' style='font-size: 14.50px; font-weight: bold;fill: #16211D; font-family: "Arial";' textLength='231.27px' lengthAdjust='spacingAndGlyphs'>Strokes per drill instance (Coach)</text>
+</g>
+</g>
+</svg>

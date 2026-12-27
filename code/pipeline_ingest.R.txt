@@ -1,0 +1,244 @@
+# The steps that fetch and store (#205, Stage 1). Each is the body of
+# the script of the same name (scripts/update_db.R, update_segments.R,
+# update_weather.R), moved into a function that takes `paths`. The scripts are a
+# one-line call to these for one release.
+#
+# Each writer returns a content fingerprint of the tables it wrote (db_fingerprint()),
+# so a target that depends on it reruns exactly when a stored value changed.
+
+#' Content fingerprint of database tables
+#'
+#' For each table, the md5 of its rows sorted by their own text, computed inside
+#' DuckDB (`md5(string_agg(row ORDER BY row))`). Unlike a row count it changes
+#' when any field of any row changes, and it does not depend on the order the
+#' rows were written in.
+#'
+#' @param path Database file.
+#' @param tables Table names.
+#' @param exclude Named list: table name -> columns left out of that table's
+#'   fingerprint (for example `list(session_summary_history = "built_at")`, a
+#'   time stamp that says when a row was written, not what it says).
+#' @return Named character vector, one md5 per table; `"absent"` for a table or
+#'   database that does not exist, `"empty"` for a table with no rows.
+#' @export
+#' @examples
+#' f <- tempfile(fileext = ".duckdb")
+#' con <- tennis_db_connect(f)
+#' DBI::dbWriteTable(con, "t", data.frame(a = 1:3))
+#' DBI::dbDisconnect(con, shutdown = TRUE)
+#' db_fingerprint(f, c("t", "missing"))
+db_fingerprint <- function(path, tables, exclude = list()) {
+  out <- stats::setNames(rep("absent", length(tables)), tables)
+  if (!file.exists(path)) return(out)
+  con <- DBI::dbConnect(duckdb::duckdb(), dbdir = path, read_only = TRUE)
+  on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
+  for (tbl in tables) {
+    if (!DBI::dbExistsTable(con, tbl)) next
+    drop <- exclude[[tbl]]
+    cols <- if (length(drop) > 0L) {
+      sprintf("* EXCLUDE (%s)", paste(DBI::dbQuoteIdentifier(con, drop), collapse = ", "))
+    } else {
+      "*"
+    }
+    sql <- sprintf(
+      "SELECT md5(string_agg(r, chr(10) ORDER BY r)) AS h FROM (SELECT CAST(t AS VARCHAR) AS r FROM (SELECT %s FROM %s) t)",
+      cols, DBI::dbQuoteIdentifier(con, tbl)
+    )
+    h <- DBI::dbGetQuery(con, sql)$h
+    out[[tbl]] <- if (is.na(h)) "empty" else h
+  }
+  out
+}
+
+# The suffix of a database backup copy (the one place it is spelled).
+BACKUP_EXT <- ".bak"
+
+# The tables the fetching steps write (the summary history is written by its own step).
+INGEST_TABLES <- c("matches", "shot_segments", "shot_detail", "rallies", "session_weather")
+
+#' Fingerprint of everything the fetching steps store
+#'
+#' @param paths [pipeline_paths()].
+#' @return [db_fingerprint()] of the matches, segments, shots, rallies and weather tables.
+#' @export
+#' @examples
+#' ingest_fingerprint(list(database = tempfile()))
+ingest_fingerprint <- function(paths = pipeline_paths()) db_fingerprint(paths$database, INGEST_TABLES)
+
+#' Copy the database aside before anything writes to it
+#'
+#' Runs unconditionally, before every writer. The copy is named
+#' `tennis.duckdb.pre-ingest-<date>-<time>` plus `BACKUP_EXT` in `paths$backup_dir`; a copy
+#' byte-identical to the previous one is removed again, so a run that changed
+#' nothing leaves no new file (the removed file is the copy this call just made,
+#' and its twin is kept).
+#'
+#' @param paths [pipeline_paths()].
+#' @return [ingest_fingerprint()] of the database as it was before this run. It
+#'   does not change when the run only repeats work, so the targets that depend on
+#'   it stay up to date.
+#' @export
+backup_database <- function(paths = pipeline_paths()) {
+  db <- paths$database
+  if (!file.exists(db)) {
+    cli::cli_alert_info("No database at {.file {db}}: nothing to back up.")
+    return(ingest_fingerprint(paths))
+  }
+  dir.create(paths$backup_dir, showWarnings = FALSE, recursive = TRUE)
+  previous <- sort(list.files(paths$backup_dir, pattern = paste0("^tennis\\.duckdb\\.pre-ingest-.*", gsub(".", "\\.", BACKUP_EXT, fixed = TRUE), "$"), full.names = TRUE))
+  dest <- file.path(paths$backup_dir, sprintf("tennis.duckdb.pre-ingest-%s%s", format(Sys.time(), "%Y%m%d-%H%M%S"), BACKUP_EXT))
+  if (!file.copy(db, dest, overwrite = FALSE)) {
+    cli::cli_abort(c("x" = "Could not copy {.file {db}} to {.file {dest}}.",
+                     "i" = "Nothing may write to the database before it is backed up."))
+  }
+  same <- length(previous) > 0L &&
+    identical(unname(tools::md5sum(dest)), unname(tools::md5sum(previous[length(previous)])))
+  if (same) {
+    file.remove(dest)
+    message(sprintf("DESTRUCTIVE: removed %s, byte-identical to %s (kept).", basename(dest), basename(previous[length(previous)])))
+  } else {
+    message(sprintf("Backed up the database to %s.", dest))
+  }
+  ingest_fingerprint(paths)
+}
+
+# The share links listed in the private matches file (blank and # lines dropped).
+match_urls <- function(paths) {
+  lines <- trimws(readLines(private_data_path("matches.txt", dir = paths$private_dir), warn = FALSE))
+  lines[nzchar(lines) & !startsWith(lines, "#")]
+}
+
+# Stop the run when a fetch failed: a link that is silently dropped would let a later
+# step report "up to date" over a smaller data set.
+abort_failed_fetches <- function(failed, what) {
+  if (length(failed) == 0L) return(invisible(NULL))
+  cli::cli_abort(c(
+    "x" = "{length(failed)} {what} fetch{?es} failed: {.val {failed}}.",
+    "i" = "Nothing was written. Fix the link or the network and run again."
+  ))
+}
+
+#' Fetch every listed share link and store the matches
+#'
+#' Body of `scripts/update_db.R`: fetches every SwingVision share URL in the
+#' private matches list from the public share API and upserts it into the
+#' database (keyed on `match_id`; idempotent). Unlike the script before it, a link
+#' that cannot be fetched stops the run before anything is written.
+#'
+#' @param paths [pipeline_paths()].
+#' @param backup Ignored; pass the backup step so it runs first (a targets dependency).
+#' @param ... Ignored; pass further targets here so they are dependencies.
+#' @param offline When `TRUE` (see [pipeline_offline()]) nothing is fetched and the
+#'   current fingerprint is returned.
+#' @return [db_fingerprint()] of the `matches` table.
+#' @export
+ingest_matches <- function(paths = pipeline_paths(), backup = NULL, ..., offline = pipeline_offline()) {
+  if (offline) {
+    message("Offline: not fetching matches; returning the fingerprint of the stored table.")
+    return(db_fingerprint(paths$database, "matches"))
+  }
+  urls <- match_urls(paths)
+  if (length(urls) == 0L) {
+    message("No URLs in the matches list -- nothing to do.")
+    return(db_fingerprint(paths$database, "matches"))
+  }
+
+  failed <- character()
+  fetch_one <- function(u) {
+    tryCatch(fetch_swingvision(u), error = function(e) {
+      message(sprintf("  ! failed: %s (%s)", sv_token(u), conditionMessage(e)))
+      failed <<- c(failed, sv_token(u))
+      NULL
+    })
+  }
+
+  message(sprintf("Fetching %d match(es) from the SwingVision share API...", length(urls)))
+  rows <- lapply(urls, fetch_one)
+  abort_failed_fetches(failed, "match")
+  matches <- dplyr::bind_rows(Filter(Negate(is.null), rows)) |>
+    dplyr::distinct(match_id, .keep_all = TRUE) |>   # dedup repeated URLs
+    dplyr::arrange(played_at)
+
+  con <- tennis_db_connect(paths$database)
+  on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
+  n <- tennis_db_upsert(con, matches, key = "match_id")
+
+  message(sprintf("Upserted %d match(es).", n))
+  print(as.data.frame(tennis_matches(con)[, c(
+    "session_date", "start_time", "opponent", "duration_min",
+    "john_shots", "shots_in_pct", "john_run_mi"
+  )]))
+  DBI::dbDisconnect(con, shutdown = TRUE)
+  on.exit()
+  db_fingerprint(paths$database, "matches")
+}
+
+#' Fetch the weather of every stored session
+#'
+#' Body of `scripts/update_weather.R`: ambient temperature and wind from the
+#' Open-Meteo historical-weather API for every session's place, date and start
+#' time, stored in `session_weather` (#3). Fetched for every session
+#' whether it is indoor or outdoor; a failed fetch stops the run before anything
+#' is written.
+#'
+#' A session old enough to have settled ([weather_pin_params()]) is read from the
+#' committed pin file `paths$weather_pin` and never fetched again; a session that
+#' is not yet pinned is fetched, and pinned once it has settled
+#' ([weather_pin_resolve()]). The provider revises its archive for a few days, so
+#' re-fetching moved settled values by about 0.1 degrees C and changed charts with
+#' no new lesson. A value in the pin is never overwritten; `recheck = TRUE` fetches
+#' the pinned sessions too and reports how many differ, applying none.
+#'
+#' @param paths [pipeline_paths()].
+#' @param matches Ignored; pass the matches step so it runs first (a targets dependency).
+#' @param ... Ignored; pass further targets here so they are dependencies.
+#' @param offline When `TRUE` nothing is fetched and the current fingerprint is returned.
+#' @param fetcher Function fetching one session's weather, as [sv_session_weather()];
+#'   a fake in tests.
+#' @param today The date taken as today (the settle age is counted from it).
+#' @param recheck Also fetch pinned sessions, to count (not apply) differing values.
+#' @return [db_fingerprint()] of the `session_weather` table.
+#' @export
+ingest_weather <- function(paths = pipeline_paths(), matches = NULL, ..., offline = pipeline_offline(),
+                           fetcher = sv_session_weather, today = Sys.Date(), recheck = FALSE) {
+  if (offline) {
+    message("Offline: not fetching weather; returning the fingerprint of the stored table.")
+    return(db_fingerprint(paths$database, "session_weather"))
+  }
+  if (!is.character(paths$weather_pin) || length(paths$weather_pin) != 1L) {
+    cli::cli_abort(c("x" = "{.arg paths} has no {.field weather_pin}.",
+                     "i" = "Build it with {.fn pipeline_paths}."))
+  }
+  con <- tennis_db_connect(paths$database)
+  stored <- tennis_matches(con)
+  DBI::dbDisconnect(con, shutdown = TRUE)
+
+  if (nrow(stored) == 0L) {
+    message("No matches in the database -- nothing to do.")
+    return(db_fingerprint(paths$database, "session_weather"))
+  }
+
+  message(sprintf("Weather for %d match(es): pinned values are read, the rest fetched from Open-Meteo...",
+                  nrow(stored)))
+  res <- weather_pin_resolve(stored, weather_pin_read(paths$weather_pin), fetcher = fetcher,
+                             today = today, recheck = recheck)
+  abort_failed_fetches(res$failed, "weather")
+  if (nrow(res$weather) == 0L) {
+    message("No weather rows fetched -- nothing to write.")
+    return(db_fingerprint(paths$database, "session_weather"))
+  }
+  weather <- res$weather[, c("match_id", "temp_c", "wind_avg_kmh", "wind_gust_kmh")]
+
+  con <- tennis_db_connect(paths$database)
+  on.exit(DBI::dbDisconnect(con, shutdown = TRUE), add = TRUE)
+  n <- tennis_db_upsert(con, weather, key = "match_id", table = "session_weather")
+  message(sprintf("Upserted %d weather row(s).", n))
+  print(as.data.frame(tennis_weather(con)))
+  DBI::dbDisconnect(con, shutdown = TRUE)
+  on.exit()
+  if (res$n_added > 0L) weather_pin_write(res$pin, paths$weather_pin)
+  message(sprintf(
+    "Weather pin: %d read from the pin, %d fetched, %d added to the pin; %d re-fetched value(s) differ from the pin (pin kept).",
+    res$n_pinned, res$n_fetched, res$n_added, length(res$differing)))
+  db_fingerprint(paths$database, "session_weather")
+}

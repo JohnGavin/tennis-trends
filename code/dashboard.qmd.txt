@@ -1,0 +1,378 @@
+---
+title: "Tennis — Rally Session Trends"
+format:
+  dashboard:
+    orientation: rows
+    embed-resources: true
+    scrolling: false
+    nav-buttons: []
+    css: dashboard-styles.css
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+pkgload::load_all(".", quiet = TRUE)
+suppressPackageStartupMessages({
+  library(dplyr)
+  library(plotly)
+})
+
+con <- tennis_db_connect("tennis.duckdb")
+matches <- tennis_matches(con)
+segs <- tennis_segments(con)
+rallies_raw <- tennis_rallies(con)
+shots_raw   <- tennis_shot_detail(con)
+shot_detail <- shots_raw
+DBI::dbDisconnect(con, shutdown = TRUE)
+
+# Shared regime -> display-label map (drill segments table + top-rallies
+# leaderboard both key on the same `regime` values from R/segment_shots.R).
+regime_label <- c(
+  mini_tennis           = "Mini-tennis",
+  net_volley             = "Net volley (Other at net)",
+  forehand_cross_court   = "Forehand cross-court",
+  backhand_cross_court   = "Backhand cross-court",
+  mixed                  = "Mixed"
+)
+
+# Merge sessions played on the same day (e.g. 6 Jul is two parts — SwingVision
+# records a long practice as several back-to-back "matches"). See
+# merge_same_day_sessions() in R/db.R for the aggregation rules and why the
+# weighted-speed step order matters; keep this as the single implementation so
+# other consumers (scripts/make_artifact_charts.R, the Tennis Trends artifact)
+# can't silently drift from it again (see the issue log).
+m <- merge_same_day_sessions(matches)
+
+# Drill-phase segments (mini_tennis/net_volley/FH/BH — see #3 and
+# R/segment_shots.R) are computed per raw match_id by scripts/update_segments.R
+# and stored in tennis.duckdb; join session_date on so the per-session tab
+# below can look up a session's segments by date (a same-day session split
+# into two recordings has segments from both match_id parts).
+segs <- segs |> dplyr::left_join(
+  dplyr::transmute(matches, match_id, session_date = as.Date(session_date)),
+  by = "match_id"
+)
+
+# Same join, for the rally-level leaderboard (#78) below.
+rallies_raw <- rallies_raw |> dplyr::left_join(
+  dplyr::transmute(matches, match_id, session_date = as.Date(session_date)),
+  by = "match_id"
+)
+shots_raw <- shots_raw |> dplyr::left_join(
+  dplyr::transmute(matches, match_id, session_date = as.Date(session_date)),
+  by = "match_id"
+)
+
+# Coach forehand-return rate for John's net_volley volleys (#77):
+# "accuracy" via shots_in_pct only measures whether the ball landed in, not
+# whether John hit it to the Coach's forehand as intended. Computed per
+# match_id by net_volley_coach_forehand_pct() (R/volley_accuracy.R), then
+# summed to session_date here (never re-derived from a rounded percentage)
+# so a same-day session split into two match_id parts reports one combined
+# rate, matching how every other per-session figure on this page is merged.
+nv_coach_by_match <- net_volley_coach_forehand_pct(shot_detail)
+nv_coach <- nv_coach_by_match |>
+  dplyr::left_join(
+    dplyr::transmute(matches, match_id, session_date = as.Date(session_date)),
+    by = "match_id"
+  ) |>
+  dplyr::group_by(session_date) |>
+  dplyr::summarise(
+    nv_n_volleys        = sum(n_volleys),
+    nv_n_determinable    = sum(n_determinable),
+    nv_n_coach_forehand = sum(n_coach_forehand),
+    nv_coach_fh_pct     = if (nv_n_determinable > 0) {
+      round(100 * nv_n_coach_forehand / nv_n_determinable, 1)
+    } else {
+      NA_real_
+    },
+    .groups = "drop"
+  )
+
+# Single source of truth: data-raw/indoor_overrides.txt via read_indoor_overrides()
+# (R/db.R) — see #2 for why court.outdoor from the API can't be used.
+indoor_lookup <- read_indoor_overrides()
+m$indoor <- unname(indoor_lookup[as.character(m$session_date)])
+stopifnot(!anyNA(m$indoor))  # every session_date must resolve
+
+# Full per-session series exposed to JS for the Overview interactive trend chart.
+series_json <- jsonlite::toJSON(
+  m |> dplyr::transmute(
+    date          = format(session_date, "%Y-%m-%d"),
+    john_shots, john_shots_in, shots_in_pct, john_run_mi, duration_min,
+    fh_shots, bh_shots, fh_speed_mph, bh_speed_mph
+  ),
+  dataframe = "columns", na = "null", auto_unbox = TRUE, digits = 4
+)
+
+# Default window = last 3 months, but never earlier than the first session.
+x_max <- max(m$played_at)
+x_lo  <- max(min(m$played_at), x_max - as.difftime(90, units = "days"))
+pad   <- as.difftime(3, units = "days")
+xwin  <- c(format(x_lo - pad, "%Y-%m-%d %H:%M:%S"),
+           format(x_max + pad, "%Y-%m-%d %H:%M:%S"))
+
+x_axis <- list(
+  title = "", type = "date", range = xwin,
+  rangeslider = list(visible = TRUE, thickness = 0.08)
+)
+pal <- c(fh = "#1b7f5f", bh = "#8a4fbf", main = "#2166ac", dist = "#d97706")
+```
+
+<!-- Pages avoid scrolling (each is one screen); order is output-first:
+     headline first, supporting trends next, detail tables last. -->
+
+# Overview
+
+## Row
+
+```{r}
+#| title: "Metric trends — pick a group"
+#| output: asis
+# Vanilla <select> + Plotly.react (works from file://; OJS/Shiny do not).
+# Picking a group plots every past session's value for its metric(s); related
+# metrics that share a scale/unit are drawn together (FH+BH; shots hit+in).
+cat(paste0(
+'<label style="font-weight:600;">Show: ',
+'<select id="grpSel" class="form-select" style="width:auto;display:inline-block;"></select></label>',
+'<div id="trendPlot" style="width:100%;height:70vh;min-height:340px;margin-top:.4rem;"></div>',
+'<script>(function(){',
+'var S=', series_json, ';',
+'var G=[',
+'{label:"Shots hit & in",unit:"shots",pct:false,m:[["john_shots","Shots hit"],["john_shots_in","Shots in"]]},',
+'{label:"Shots in (%)",unit:"% in",pct:true,m:[["shots_in_pct","Shots in %"]]},',
+'{label:"Forehand vs backhand shots",unit:"shots",pct:false,m:[["fh_shots","Forehand"],["bh_shots","Backhand"]]},',
+'{label:"Forehand vs backhand speed",unit:"mph",pct:false,m:[["fh_speed_mph","Forehand"],["bh_speed_mph","Backhand"]]},',
+'{label:"Distance run",unit:"miles",pct:false,m:[["john_run_mi","Distance"]]},',
+'{label:"Session duration",unit:"minutes",pct:false,m:[["duration_min","Duration"]]}',
+'];',
+'var C=["#2166ac","#8a4fbf","#1b7f5f","#d97706"];',
+'var sel=document.getElementById("grpSel");',
+'G.forEach(function(g,i){var o=document.createElement("option");o.value=i;o.text=g.label;sel.appendChild(o);});',
+'sel.value="1";',
+'function draw(){var g=G[sel.value];',
+'var tr=g.m.map(function(mm,j){return {x:S.date,y:S[mm[0]],name:mm[1],type:"scatter",mode:"lines+markers",',
+'line:{color:C[j%C.length]},marker:{color:C[j%C.length]},hovertemplate:"%{x|%d %b}<br>%{y} "+g.unit+"<extra>"+mm[1]+"</extra>"};});',
+'var yax={title:g.unit,rangemode:"tozero"};if(g.pct){yax.range=[0,100];yax.rangemode="normal";}',
+'var lay={margin:{t:10,r:10,b:36,l:52},xaxis:{type:"date",rangeslider:{visible:true,thickness:0.07}},',
+'yaxis:yax,legend:{orientation:"h",y:1.1},showlegend:g.m.length>1};',
+'window.Plotly.react("trendPlot",tr,lay,{displayModeBar:false,responsive:true});}',
+'function ready(){if(window.Plotly){sel.addEventListener("change",draw);draw();}else{setTimeout(ready,120);}}ready();',
+'})();</script>'
+))
+```
+
+# Sessions
+
+## Row
+
+### By session — click a date {.tabset}
+
+```{r}
+#| output: asis
+# One tab per session-day (most recent first). Same-day parts are merged in `m`.
+for (i in order(m$played_at, decreasing = TRUE)) {
+  s <- m[i, ]
+  cat(sprintf("\n#### %s\n\n", format(s$session_date, "%d %b %Y")))
+  tbl <- tibble::tibble(
+    Metric = c("Opponent", "Court", "Start time(s)", "Recorded parts", "Duration (min)",
+               "Shots hit", "Shots in", "Shots in %", "Distance (mi)",
+               "Forehand shots", "Backhand shots", "Forehand speed",
+               "Backhand speed"),
+    Value = c(
+      s$opponent, if (s$indoor) "Indoor" else "Outdoor", s$start_times, as.character(s$n_parts),
+      as.character(s$duration_min), as.character(s$john_shots),
+      as.character(s$john_shots_in), paste0(s$shots_in_pct, "%"),
+      sprintf("%.2f", s$john_run_mi), as.character(s$fh_shots),
+      as.character(s$bh_shots), fmt_speed_mph(s$fh_speed_mph),
+      fmt_speed_mph(s$bh_speed_mph)
+    )
+  )
+  cat(knitr::kable(tbl, align = c("r", "r")), sep = "\n")
+  cat("\n\n")
+
+  # Drill-phase breakdown (see #3) — "gap" rows are real breaks in
+  # play, not a drill phase (segment_session_shots()'s own contract), so
+  # they're excluded here rather than shown as a phase.
+  s_segs <- segs[!is.na(segs$session_date) & segs$session_date == s$session_date & segs$regime != "gap", ]
+  s_segs <- s_segs[order(s_segs$start_time), ]
+  if (nrow(s_segs) > 0) {
+    # Coach forehand-return rate (#77) is looked up per session_date,
+    # not per segment instance -- if a session has two net_volley segments
+    # (see #43), both rows show the same session-combined rate
+    # rather than each occurrence's own. Shown only on net_volley rows; other
+    # phases show "-" since the metric is specific to that drill.
+    nv_row <- nv_coach[!is.na(nv_coach$session_date) & nv_coach$session_date == s$session_date, ]
+    nv_fh_pct <- if (nrow(nv_row) == 1 && !is.na(nv_row$nv_coach_fh_pct)) nv_row$nv_coach_fh_pct else NA_real_
+    seg_tbl <- tibble::tibble(
+      Phase             = unname(regime_label[s_segs$regime]),
+      `Duration (min)`  = s_segs$duration_min,
+      Shots             = s_segs$n_shots,
+      `John speed`      = fmt_speed_mph(s_segs$guest_speed_mean_mph),
+      `John in %`       = ifelse(is.na(s_segs$guest_in_pct), "-", paste0(s_segs$guest_in_pct, "%")),
+      `Coach FH-return %` = ifelse(s_segs$regime == "net_volley" & !is.na(nv_fh_pct),
+                                    paste0(nv_fh_pct, "%"), "-")
+    )
+    cat("**Drill segments**\n\n")
+    cat(knitr::kable(seg_tbl, align = c("l", "r", "r", "r", "r", "r")), sep = "\n")
+    cat("\n\n")
+  }
+
+  # Top rallies per drill, ranked by a combined score across rally length,
+  # mean/burst stroke speed and within-rally speed swing (#78) --
+  # see R/rally_metrics.R for the metric definitions. `s$played_at` is the
+  # session's start instant (post-fix, tz = "UTC" -- see
+  # merge_same_day_sessions()'s docs), so "Elapsed at start/end" is time
+  # into the session, not a wall-clock time.
+  s_rallies <- rallies_raw[!is.na(rallies_raw$session_date) & rallies_raw$session_date == s$session_date, ]
+  s_shots   <- shots_raw[!is.na(shots_raw$session_date) & shots_raw$session_date == s$session_date, ]
+  # #161: rally pieces ("42_a") come from dq_corrected_rallies(); the
+  # leaderboard looks strokes up by piece, so pass the corrected rallies.
+  s_rallies <- dq_corrected_rallies(s_rallies, s_shots)
+  leaderboard <- session_rally_leaderboard(s_rallies, s_shots, s$played_at)
+  if (nrow(leaderboard) > 0) {
+    lb_tbl <- tibble::tibble(
+      Drill             = unname(regime_label[leaderboard$regime]),
+      Rally             = leaderboard$rally_id,
+      Strokes           = leaderboard$n_shots,
+      `Mean speed`      = fmt_speed_mph(leaderboard$mean_speed_mph),
+      `Speed swing`     = fmt_speed_mph(leaderboard$speed_swing_mph),
+      `Burst speed`     = fmt_speed_mph(leaderboard$burst_speed_mph),
+      `Combined score`  = round(leaderboard$composite_z, 2),
+      `Elapsed start`   = leaderboard$elapsed_start,
+      `Elapsed end`     = leaderboard$elapsed_end
+    )
+    cat("**Top rallies (forehand / backhand / net volley)**\n\n")
+    cat(knitr::kable(lb_tbl, align = c("l", "r", "r", "r", "r", "r", "r", "r", "r")), sep = "\n")
+    cat("\n\n")
+
+    # Stroke-by-stroke trend for the same top rallies (#78,
+    # completing the part left open when the table above first shipped).
+    # Data shaping (unpacking each rally into ordered guest strokes, long
+    # format) lives in rally_stroke_trend_data() -- only the ggplot() call
+    # itself is here, per this project's domain-logic-in-package split.
+    # Static ggplot (not plotly, despite the loaded library above): this
+    # is the first chart in dashboard.qmd itself, so there's no existing
+    # plotly-in-an-`output: asis`-loop pattern here to match, and a static
+    # plot is print()-able inside this loop without any widget-embedding
+    # machinery this file doesn't already have.
+    trend_long <- rally_stroke_trend_data(leaderboard, s_shots)
+    if (nrow(trend_long) > 0) {
+      # Facet order should follow the leaderboard's own rank (regime, then
+      # descending combined score), not facet_wrap()'s default alphabetical
+      # order -- so the panel order matches the table directly above it.
+      rally_order <- unique(sprintf("%s -- rally %s", unname(regime_label[leaderboard$regime]), leaderboard$rally_id))
+
+      trend_wide <- trend_long |>
+        tidyr::pivot_wider(names_from = metric, values_from = value) |>
+        dplyr::mutate(
+          speed_mph   = as.numeric(speed_mph),
+          shot_in     = as.logical(shot_in),
+          rally_label = factor(
+            sprintf("%s -- rally %s", unname(regime_label[regime]), rally_id),
+            levels = rally_order
+          )
+        )
+
+      p <- ggplot2::ggplot(trend_wide, ggplot2::aes(x = stroke_order, y = speed_mph)) +
+        ggplot2::geom_line(colour = "grey60") +
+        ggplot2::geom_point(ggplot2::aes(colour = shot_in, shape = spin_type), size = 2.5) +
+        ggplot2::facet_wrap(~rally_label, scales = "free_x") +
+        ggplot2::scale_colour_manual(
+          values = c(`TRUE` = "#2a9d64", `FALSE` = "#d64545"),
+          na.value = "grey50",
+          name = "Landed in",
+          breaks = c(TRUE, FALSE),
+          labels = c("In", "Out")
+        ) +
+        ggplot2::labs(
+          title = "How did speed change stroke by stroke through this session's most interesting rallies?",
+          subtitle = "One panel per rally from the table above -- point shape marks spin type, colour marks in/out",
+          x = "Stroke (John's shots only, in play order)",
+          y = "Speed (mph)",
+          shape = "Spin"
+        ) +
+        ggplot2::theme_minimal(base_size = 11) +
+        ggplot2::theme(legend.position = "bottom")
+
+      print(p)
+      cat("\n\n")
+    }
+  }
+}
+```
+
+```{r}
+#| title: "All sessions"
+m |>
+  arrange(desc(played_at)) |>
+  transmute(
+    Date = format(session_date, "%d %b"),
+    Court = ifelse(indoor, "Indoor", "Outdoor"),
+    Parts = n_parts,
+    `Min` = duration_min,
+    Shots = john_shots,
+    `In %` = shots_in_pct,
+    `Run mi` = round(john_run_mi, 2),
+    `FH speed` = fmt_speed_mph(fh_speed_mph),
+    `BH speed` = fmt_speed_mph(bh_speed_mph)
+  ) |>
+  knitr::kable(align = c("r", "r", "r", "r", "r", "r", "r", "r", "r"))
+```
+
+# Notes
+
+## Row
+
+::: {.card title="Data caveats" .fs-bigger}
+Fetched from the SwingVision public share API (exact shot counts).
+
+- `shots_in_pct` is the raw rate `shots_in / shots`; it is **lower** than the
+  app's on-screen "Shots In %", which appears to divide by classified shots only.
+- Forehand/backhand speeds are derived from right/left wing velocity (m/s → mph)
+  assuming a right-handed player.
+- Serves are ~zero — these are rally drills, not matches.
+- Sessions recorded as multiple back-to-back parts on the same day (e.g. 6 Jul)
+  are merged into one session (`Parts` shows how many); the database keeps each
+  part as a separate `match_id`.
+- Drill segments (mini-tennis, net volley, forehand/backhand cross-court) are
+  detected automatically from per-shot timing and hit type — see #3. Segments below 4 shots (real breaks in play) are excluded, not shown as
+  a phase. Run `Rscript scripts/update_segments.R` after adding a new session
+  to `data-raw/matches.txt` to refresh this table.
+- Per-segment "John in %" is derived from each shot's net/bounce-location
+  fields (there's no explicit in/out flag in the per-shot API) — validated
+  live against one match's known session-level accuracy: 83.6% derived vs
+  82.5% actual. Close but not exact; read it as directionally reliable, not
+  bit-exact.
+- "Top rallies" per session ranks forehand/backhand cross-court and net-volley
+  rallies by a combined score across four metrics — rally length, mean stroke
+  speed, within-rally speed swing (fastest minus slowest stroke), and "burst
+  speed" (mean of the 3 fastest strokes, isolating how hard John hit at his
+  best in that rally from the slower feeding strokes around it) — each
+  standardised and averaged with equal weighting, the same approach as the
+  Overview page's effort index (#78). Speed metrics use John's own
+  strokes only. "Elapsed at start/end" is time into the session, not a
+  wall-clock time — see `R/rally_metrics.R` and `merge_same_day_sessions()`'s
+  docs for why this must be computed from a `tz = "UTC"` re-parse of the
+  stored session start. Mini-tennis is deliberately excluded (its rallies are
+  short cooperative feeding exchanges, not comparable on the same scale).
+- The stroke-by-stroke trend chart below that table shows how speed, spin,
+  and in/out actually moved through each of those same top rallies. A rally
+  that was split by the data-quality correction into sub-rallies (see the
+  Exceptions page) is not covered by either the table or this chart — its
+  shots have no single matching `rally_id` to look up (#78).
+- "Coach FH-return %" (net volley phase only, #77) is a second,
+  drill-specific accuracy: the share of John's net-volley volleys where the
+  Coach's next stroke in the same rally is a forehand (`hit_wing == "right"`,
+  assuming a right-handed Coach) — reported alongside "John in %", not in
+  place of it, since a volley can land in and still go to the wrong wing.
+  This reads the placement off the Coach's actual reply, the same way this
+  project already infers John's own cross-court tendency from `hit_wing`
+  rather than court geometry (see `segment_session_shots()`). It is a signal,
+  not proof: the Coach can run around a ball to take it on his forehand even
+  when it wasn't hit there. A rally that ends on John's volley (no Coach
+  reply to read) is excluded from the rate, not counted as a miss.
+:::
