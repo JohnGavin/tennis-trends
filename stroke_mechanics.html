@@ -160,7 +160,7 @@ nav.top{margin:6px 0;padding:4px 8px}.navlink{padding:2px 14px;font-size:calc(va
 .obswrap{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline;max-width:min(100%,var(--pw));margin:3px 0 0;font-size:calc(var(--fs-base) - 5px)}.obslabel{font-weight:600}
 ul.obs{display:flex;flex-wrap:wrap;gap:0 14px;list-style:none;margin:0;padding:0}
 .focus{font-weight:600}.none{margin:4px 0}
-.plain{max-width:min(100%,var(--pw));margin:4px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);padding:3px 10px;font-size:calc(var(--fs-base) - 4px)}
+.plain{max-width:min(100%,calc(50% + var(--pw) / 2));margin:4px 0 0;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);padding:3px 10px;font-size:calc(var(--fs-base) - 4px)}
 .plain ul{margin:0;padding-left:1.1em}.plain li{margin:1px 0}
 .nums{display:flex;flex-wrap:wrap;gap:2px 10px;max-width:min(100%,var(--pw));margin:4px 0 0;font-size:calc(var(--fs-base) - 5px)}.numcol{flex:1 1 0;min-width:0}.scoreline{margin:0 0 4px}
 table.mt{width:auto;font-size:inherit;margin:0 0 6px}table.mt caption{text-align:left;font-weight:700;padding:0 0 2px}
@@ -175,7 +175,7 @@ table.mini{width:auto;font-size:inherit;border-collapse:collapse}table.mini td{p
 .meaning{margin:0;padding-left:1.2em}.meaning li{margin:2px 0}.navlink[hidden]{display:none}
 table.typ{font-size:calc(var(--fs-base) - 4px)}.typ td,.typ th{white-space:normal}
 #status{min-height:0}#status:not(:empty){display:block}
-@media (max-width:700px){.info{margin:6px 0 0}.pair{grid-template-columns:minmax(0,1fr)}.bar .rowbtns{margin-left:0}}
+@media (max-width:700px){.info{margin:6px 0 0}.plain{max-width:100%}.pair{grid-template-columns:minmax(0,1fr)}.bar .rowbtns{margin-left:0}}
 </style>
 <script>
 /* Theme: dark for every viewer unless they chose light with the toggle in the
@@ -872,7 +872,7 @@ table.typ{font-size:calc(var(--fs-base) - 4px)}.typ td,.typ th{white-space:norma
 </ul>
 </div></div>
 <div role="tabpanel" id="p-details-build" aria-labelledby="t-details-build" hidden><details class="tbl-details">
-<summary><span class="caret">&#9654;</span> Built 2026-12-26 16:31 UTC from these targets (hash)</summary>
+<summary><span class="caret">&#9654;</span> Built 2026-12-27 17:29 UTC from these targets (hash)</summary>
 <div class="dd-body"><ul class="kv">
 <li><span>rot_p1</span><span class="v">671dd715e8785653</span></li>
 <li><span>rot_ho</span><span class="v">064131fe483145a6</span></li>
