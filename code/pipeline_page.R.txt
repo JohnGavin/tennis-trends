@@ -161,24 +161,17 @@ for (name in CHART_NAMES) {
 # `action:"read"` publish gate unaffordable for a session with no prior
 # history against that URL, which is exactly the recurring
 # republish-refused/URL-churn problem #65 exists to fix. Charts are instead
-# uploaded once via the Artifact tool's `upload_asset` action (see
-# #124/#65 for the full migration) and referenced here by their
-# durable `/_blob/<id>` URL, read from charts/chart_asset_manifest.json --
-# a name:theme -> asset-id map written by that upload step, committed
-# alongside the SVGs it points at. This script only points <img src> at
-# the right URL; it has no access to the live Artifact API itself (see the
-# script's own header: "no API for that outside a Claude Code session").
-# Committed alongside the template it's paired with (charts/ itself is
-# entirely gitignored -- a build byproduct -- but this mapping is durable
-# state: the only record of which uploaded asset id is currently live for
-# each chart:theme, needed by every future splice run, not just this one).
+# separate files, referenced here by `/_blob/<id>` (the static export turns each
+# into assets/<id>.<ext>). The id is made from the file itself (the first 32 hex
+# characters of its sha256, R/asset_ids.R), read from artifact/chart_asset_manifest.json
+# -- a name:theme -> asset-id map written by scripts/assign_ids.R and committed
+# alongside the template it is paired with (charts/ itself is entirely gitignored,
+# a build byproduct). This script only points <img src> at the right id.
 manifest_path <- paths$manifest
 if (!file.exists(manifest_path)) {
   stop(
     "Missing chart asset manifest: ", manifest_path,
-    " -- see #65/#124: chart SVGs must be uploaded via the",
-    " Artifact tool's upload_asset action before running this script,",
-    " with the returned ids recorded here."
+    " -- run scripts/assign_ids.R, which gives every chart the id of its file."
   )
 }
 asset_manifest <- jsonlite::fromJSON(manifest_path)
@@ -189,8 +182,7 @@ asset_url <- function(name, theme) {
   if (is.null(id) || !nzchar(id)) {
     stop(
       "No asset id for '", key, "' in ", manifest_path,
-      " -- upload charts/", key, ".svg via the Artifact tool's",
-      " upload_asset action and add its id to the manifest first."
+      " -- run scripts/assign_ids.R, which gives every chart of the page the id of its file."
     )
   }
   paste0("/_blob/", id)
@@ -240,7 +232,7 @@ splice_one <- function(html, name) {
   # on the image its theme, page and tab are showing, so a chart costs one image
   # request when it is looked at, not two at page open. Any prior `src="..."` or
   # `data-src="..."` (base64 data URI or an earlier /_blob/<id>) is replaced,
-  # not appended to, so re-running after a chart changes and was re-uploaded
+  # not appended to, so re-running after a chart changes and was given a new id
   # correctly drops the stale id.
   new_block <- sub(
     '(class="cimg-light" )(?:data-)?src="[^"]*"',
@@ -404,7 +396,7 @@ if (count_fixed("var DRILL_INSTANCES = ", html) != 1L) {
 
 # ---- Step 5b: inject PLAYER_CHART_URLS for the John/Coach toggle ----------
 # #64. Toggle-eligible charts have BOTH a guest (already in
-# CHART_NAMES) and a "<name>_coach" variant uploaded to the manifest but NOT
+# CHART_NAMES) and a "<name>_coach" variant given an id in the manifest but NOT
 # given their own chart-img block (see make_artifact_charts.R's
 # trend_acc_coach/biv_shots_coach comments for why: swapping the existing
 # two <img> srcs client-side is simpler than a second div + CSS combinator
@@ -665,8 +657,8 @@ attr(html, "injected") <- NULL
 
 # ---- Step 7c: "Download data (CSV)" link under each chart and table -------
 # #169. make_artifact_charts.R writes the data behind each chart and
-# table to charts/data/; the files are uploaded as artifact assets and their
-# ids recorded in the manifest as `data_<chart>` and `data_table_<id>`. An
+# table to charts/data/; the files are given ids made from their content (R/asset_ids.R) and
+# the ids recorded in the manifest as `data_<chart>` and `data_table_<id>`. An
 # item with no id in the manifest gets no link (never a broken one).
 html <- inject_data_links(html, CHART_NAMES, unname(TABLE_INJECTIONS), asset_manifest)
 n_data_links <- attr(html, "injected")
@@ -799,8 +791,8 @@ invisible(out_path)
 #' beside it, and no number with more decimals than [display_precision()] allows;
 #' then (2026-12-25) no venue name from the database's `location` column and no
 #' Calendar or Weather tab ([page_venue_hits()], [page_withheld_hits()]); then no time of day in the
-#' page's data or the published data files ([page_time_gate()]); then no clock-shaped time of day in the page's text, tables or chart SVGs ([page_time_value_gate()]); then every asset the page links to must have been uploaded
-#' as the local file is now ([page_upload_gate()]).
+#' page's data or the published data files ([page_time_gate()]); then no clock-shaped time of day in the page's text, tables or chart SVGs ([page_time_value_gate()]); then every asset the page links to must have the id of the local file as it is now
+#' ([page_upload_gate()]).
 #' A failed gate stops with the script's own "Refusing to publish" message.
 #'
 #' @param paths [pipeline_paths()].
@@ -910,15 +902,15 @@ message("Public-page gate passed: no time of day in the page's data or the publi
 page_time_value_gate(html, page_svg_files(paths))
 message("Public-page gate passed: no clock-shaped time of day in the page's text or the chart SVGs.")
 
-# ---- Step 15: the page links to what was uploaded, not to an earlier upload of the file ----------------
-# The gates above read the local files; the page links to uploads. A page rebuilt before its changed files were uploaded
-# would pass them all and still serve the old files (R/pipeline_assets.R, page_upload_gate()).
+# ---- Step 15: the page links to the files as they are now, not to an earlier version of a file ----------------
+# The gates above read the local files; the page links to ids. A page rebuilt before its changed files got new ids
+# would pass them all and still link the old files (R/pipeline_assets.R, page_upload_gate()).
 page_upload_gate(html, paths)
-message("Upload gate passed: every asset the page links to was uploaded as it is now.")
+message("Asset-id gate passed: every asset the page links to has the id of its file as it is now.")
 
 data.frame(
   gate = c("no stacked card sets", "no private tracker references", "no hand-typed numbers",
-           "no repeated subtitles", "display precision", "no venue, no play calendar", "no time of day", "no clock time in text", "uploads current"),
+           "no repeated subtitles", "display precision", "no venue, no play calendar", "no time of day", "no clock time in text", "asset ids current"),
   status = "PASS"
 )
 }
