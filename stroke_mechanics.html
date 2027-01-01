@@ -876,7 +876,7 @@ table.typ{font-size:calc(var(--fs-base) - 4px)}.typ td,.typ th{white-space:norma
 </ul>
 </div></div>
 <div role="tabpanel" id="p-details-build" aria-labelledby="t-details-build" hidden><details class="tbl-details">
-<summary><span class="caret">&#9654;</span> Built 2026-12-31 17:43 UTC from these targets (hash)</summary>
+<summary><span class="caret">&#9654;</span> Built 2027-01-01 13:38 UTC from these targets (hash)</summary>
 <div class="dd-body"><ul class="kv">
 <li><span>rot_p1</span><span class="v">671dd715e8785653</span></li>
 <li><span>rot_ho</span><span class="v">064131fe483145a6</span></li>
@@ -1210,26 +1210,20 @@ after();
 <script>
 (function(){
 var TYPE="tennis-trends-stroke-play";
-var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 var active=window.parent===window;
-var allowed=!reduce;
-var status=document.getElementById('status');
 function shown(el){return !el.closest('[hidden]');}
 function inWindow(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&r.bottom>0&&r.right>0&&r.top<(window.innerHeight||document.documentElement.clientHeight)&&r.left<(window.innerWidth||document.documentElement.clientWidth);}
-function wanted(v){return active&&allowed&&!document.hidden&&shown(v)&&inWindow(v);}
+function wanted(v){return active&&!document.hidden&&shown(v)&&inWindow(v);}
 function sync(){Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){
 if(wanted(v)){if(v.paused&&v.getAttribute('src')){v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){});}}
 else if(!v.paused){v.pause();}});}
-function note(){if(reduce&&status){status.textContent=allowed?'':'Autoplay is off (reduced motion is on); press Play both to start a clip.';}}
-window.addEventListener('message',function(e){var d=e.data;if(e.source!==window.parent||!d||d.type!==TYPE)return;active=!!d.play;
-if(d.play){if(d.pressed===true)allowed=true;}else{allowed=!reduce;}note();sync();});
+window.addEventListener('message',function(e){var d=e.data;if(e.source!==window.parent||!d||d.type!==TYPE)return;active=!!d.play;sync();});
 document.addEventListener('visibilitychange',sync);
 window.addEventListener('resize',sync);
 document.querySelectorAll('[role=tab]').forEach(function(t){t.addEventListener('click',sync);});
-document.querySelectorAll('input[name=view]').forEach(function(r){r.addEventListener('change',function(){allowed=true;note();sync();});});
+document.querySelectorAll('input[name=view]').forEach(function(r){r.addEventListener('change',sync);});
 if('IntersectionObserver' in window){var io=new IntersectionObserver(sync,{threshold:[0,0.25]});
 Array.prototype.forEach.call(document.querySelectorAll('video'),function(v){io.observe(v);});}
-note();
 sync();
 }());
 </script>
